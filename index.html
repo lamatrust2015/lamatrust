@@ -1,0 +1,3616 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lama Trust — Empowering Minds &amp; Changing Lives</title>
+    <meta name="description" content="Lama Trust is a self-funded, family-run charitable trust in Bodinayakanur, Tamil Nadu, supporting higher education and essential healthcare since 2015.">
+
+    <!-- Google Fonts: Sora (Display) & Inter (Body) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!--
+    =========================================================================
+    LOCAL ASSETS GUIDE (Optional — works automatically with built-in fallbacks)
+    Place these files next to index.html when hosting locally or on GitHub Pages:
+      - documents/Lama Trust application New.pdf
+      - images/founder-shunmugavelu.jpg
+      - images/trustee-anitha.jpg
+      - images/trustee-govindaraj.jpg
+      - images/trustee-devanarayanan.jpg
+      - images/trustee-raju.jpg
+      - images/trustee-abishek.jpg
+      - images/gallery-1.jpg ... images/gallery-6.jpg
+    =========================================================================
+    -->
+
+    <style>
+        /* =====================================================================
+           1. DESIGN TOKENS (WARM IVORY · DEEP FOREST · ANTIQUE GOLD)
+           ===================================================================== */
+        :root {
+            --bg-ivory: #FAF7F1;
+            --bg-sand: #F2ECE1;
+            --bg-surface: rgba(255, 255, 255, 0.78);
+            --bg-surface-solid: #FFFFFF;
+
+            --forest: #133328;
+            --forest-mid: #1D4A3A;
+            --forest-soft: rgba(19, 51, 40, 0.08);
+
+            --gold: #C69B3C;
+            --gold-bright: #DDB65C;
+            --gold-soft: rgba(198, 155, 60, 0.14);
+
+            --ink: #17211D;
+            --ink-soft: #3D4B45;
+            --muted: #62706A;
+            --muted-light: #87948E;
+
+            --border: rgba(19, 51, 40, 0.10);
+            --border-strong: rgba(19, 51, 40, 0.18);
+            --glass-border: rgba(255, 255, 255, 0.65);
+
+            --danger: #B83A3A;
+            --danger-soft: rgba(184, 58, 58, 0.10);
+            --success: #1F6E4A;
+            --success-soft: rgba(31, 110, 74, 0.12);
+
+            --font-display: 'Sora', -apple-system, BlinkMacSystemFont, sans-serif;
+            --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+
+            --radius-sm: 10px;
+            --radius-md: 16px;
+            --radius-lg: 24px;
+            --radius-pill: 999px;
+
+            --shadow-xs: 0 2px 8px rgba(19, 51, 40, 0.04);
+            --shadow-sm: 0 8px 24px rgba(19, 51, 40, 0.06);
+            --shadow-md: 0 18px 42px rgba(19, 51, 40, 0.09);
+            --shadow-lg: 0 28px 64px rgba(19, 51, 40, 0.14);
+
+            --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+            --ease-spring: cubic-bezier(0.22, 1.2, 0.36, 1);
+        }
+
+        /* =====================================================================
+           2. RESET & BASE STYLES
+           ===================================================================== */
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+        }
+
+        body {
+            font-family: var(--font-sans);
+            background-color: var(--bg-ivory);
+            color: var(--ink);
+            line-height: 1.65;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        button, input, select, textarea {
+            font-family: inherit;
+            font-size: inherit;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1180px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .section-pad {
+            padding: 88px 0;
+        }
+
+        .section-sand {
+            background: linear-gradient(180deg, var(--bg-sand) 0%, var(--bg-ivory) 100%);
+        }
+
+        .eyebrow-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-family: var(--font-display);
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 12px;
+        }
+
+        .section-heading {
+            font-family: var(--font-display);
+            font-size: clamp(1.75rem, 3.2vw, 2.55rem);
+            font-weight: 600;
+            line-height: 1.18;
+            letter-spacing: -0.025em;
+            color: var(--ink);
+            margin-bottom: 14px;
+        }
+
+        .section-sub {
+            font-size: 1.02rem;
+            color: var(--muted);
+            max-width: 620px;
+        }
+
+        .gradient-text {
+            background: linear-gradient(125deg, var(--forest) 0%, var(--forest-mid) 55%, var(--gold) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* =====================================================================
+           3. SCROLL PROGRESS BAR & GLASSMORPHISM SURFACES
+           ===================================================================== */
+        .scroll-progress-track {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: rgba(19, 51, 40, 0.06);
+            z-index: 1200;
+            pointer-events: none;
+        }
+
+        .scroll-progress-bar {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, var(--forest) 0%, var(--gold) 100%);
+            transition: width 0.08s linear;
+        }
+
+        .glass-card {
+            background: var(--bg-surface);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid var(--glass-border);
+            box-shadow: var(--shadow-sm), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+            border-radius: var(--radius-lg);
+        }
+
+        /* =====================================================================
+           4. BUTTONS & INTERACTIVE LINKS
+           ===================================================================== */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 9px;
+            padding: 13px 24px;
+            border-radius: var(--radius-pill);
+            font-family: var(--font-display);
+            font-size: 0.9rem;
+            font-weight: 500;
+            cursor: pointer;
+            border: 1px solid transparent;
+            transition: transform 0.28s var(--ease-out), box-shadow 0.28s var(--ease-out), background 0.28s ease, border-color 0.28s ease, color 0.28s ease;
+            position: relative;
+            overflow: hidden;
+            white-space: nowrap;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--forest) 0%, var(--forest-mid) 100%);
+            color: #FFFFFF;
+            box-shadow: 0 10px 24px rgba(19, 51, 40, 0.22);
+        }
+
+        .btn-primary::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -110%;
+            width: 60%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(221, 182, 92, 0.28), transparent);
+            transform: skewX(-22deg);
+            transition: left 0.65s var(--ease-out);
+        }
+
+        .btn-primary:hover::after {
+            left: 140%;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 14px 30px rgba(19, 51, 40, 0.28);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.85);
+            color: var(--forest);
+            border-color: var(--border-strong);
+            box-shadow: var(--shadow-xs);
+        }
+
+        .btn-secondary:hover {
+            background: #FFFFFF;
+            border-color: var(--gold);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .btn-gold {
+            background: linear-gradient(135deg, var(--gold) 0%, var(--gold-bright) 100%);
+            color: var(--forest);
+            font-weight: 600;
+            box-shadow: 0 10px 24px rgba(198, 155, 60, 0.28);
+        }
+
+        .btn-gold:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 14px 30px rgba(198, 155, 60, 0.36);
+        }
+
+        .btn-danger {
+            background: var(--danger-soft);
+            color: var(--danger);
+            border-color: rgba(184, 58, 58, 0.22);
+        }
+
+        .btn-danger:hover {
+            background: var(--danger);
+            color: #FFFFFF;
+        }
+
+        .btn-sm {
+            padding: 9px 16px;
+            font-size: 0.82rem;
+        }
+
+        .text-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-family: var(--font-display);
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--forest);
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 4px 0;
+            transition: color 0.22s ease, gap 0.22s ease;
+        }
+
+        .text-link:hover {
+            color: var(--gold);
+            gap: 10px;
+        }
+
+        /* =====================================================================
+           5. STICKY HEADER & MOBILE DRAWER
+           ===================================================================== */
+        .site-header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: rgba(250, 247, 241, 0.78);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-bottom: 1px solid transparent;
+            transition: background 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .site-header.scrolled {
+            background: rgba(250, 247, 241, 0.94);
+            border-bottom-color: var(--border);
+            box-shadow: 0 8px 28px rgba(19, 51, 40, 0.06);
+        }
+
+        .header-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 78px;
+            gap: 20px;
+        }
+
+        .brand-logo {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+        }
+
+        .brand-mark {
+            width: 42px;
+            height: 42px;
+            border-radius: 12px;
+            background: linear-gradient(145deg, var(--forest) 0%, var(--forest-mid) 100%);
+            color: var(--gold-bright);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 8px 20px rgba(19, 51, 40, 0.22);
+            transition: transform 0.35s var(--ease-spring);
+        }
+
+        .brand-logo:hover .brand-mark {
+            transform: translateY(-2px) rotate(-4deg);
+        }
+
+        .brand-text-wrap {
+            display: flex;
+            flex-direction: column;
+            line-height: 1.15;
+        }
+
+        .brand-name {
+            font-family: var(--font-display);
+            font-size: 1.05rem;
+            font-weight: 700;
+            letter-spacing: 0.04em;
+            color: var(--forest);
+        }
+
+        .brand-sub {
+            font-size: 0.68rem;
+            font-weight: 500;
+            letter-spacing: 0.11em;
+            text-transform: uppercase;
+            color: var(--muted);
+        }
+
+        .desktop-nav {
+            display: flex;
+            align-items: center;
+            gap: 28px;
+        }
+
+        .nav-link {
+            font-family: var(--font-display);
+            font-size: 0.88rem;
+            font-weight: 500;
+            color: var(--ink-soft);
+            position: relative;
+            padding: 6px 0;
+            cursor: pointer;
+            transition: color 0.22s ease;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, var(--forest), var(--gold));
+            transform: scaleX(0);
+            transform-origin: right;
+            transition: transform 0.3s var(--ease-out);
+            border-radius: 2px;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            color: var(--forest);
+        }
+
+        .nav-link:hover::after,
+        .nav-link.active::after {
+            transform: scaleX(1);
+            transform-origin: left;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .header-cta {
+            padding: 10px 18px;
+            font-size: 0.84rem;
+        }
+
+        .mobile-toggle {
+            display: none;
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            border: 1px solid var(--border-strong);
+            background: rgba(255, 255, 255, 0.8);
+            color: var(--forest);
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+
+        .mobile-drawer {
+            display: none;
+            flex-direction: column;
+            gap: 6px;
+            padding: 16px 24px 24px;
+            background: rgba(250, 247, 241, 0.98);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .mobile-drawer.open {
+            display: flex;
+        }
+
+        .mobile-drawer .nav-link {
+            padding: 12px 4px;
+            font-size: 1rem;
+            border-bottom: 1px solid rgba(19, 51, 40, 0.06);
+        }
+
+        .mobile-drawer-cta {
+            margin-top: 14px;
+        }
+
+        .mobile-drawer-cta .btn {
+            width: 100%;
+        }
+
+        /* =====================================================================
+           6. PAGE VIEWS & TRANSITIONS
+           ===================================================================== */
+        .page-view {
+            display: none;
+            opacity: 0;
+            transform: translateY(14px) scale(0.992);
+        }
+
+        .page-view.active {
+            display: block;
+            animation: pageEnter 0.52s var(--ease-out) forwards;
+        }
+
+        @keyframes pageEnter {
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        /* =====================================================================
+           7. HERO SECTION & FLOATING ORBS
+           ===================================================================== */
+        .hero-section {
+            position: relative;
+            padding: 64px 0 84px;
+            overflow: hidden;
+        }
+
+        .hero-orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(68px);
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.55;
+        }
+
+        .hero-orb-1 {
+            width: 440px;
+            height: 440px;
+            top: -120px;
+            right: -60px;
+            background: radial-gradient(circle, rgba(198, 155, 60, 0.28) 0%, transparent 70%);
+            animation: floatOrbA 14s ease-in-out infinite alternate;
+        }
+
+        .hero-orb-2 {
+            width: 380px;
+            height: 380px;
+            bottom: -100px;
+            left: -80px;
+            background: radial-gradient(circle, rgba(19, 51, 40, 0.16) 0%, transparent 70%);
+            animation: floatOrbB 16s ease-in-out infinite alternate;
+        }
+
+        @keyframes floatOrbA {
+            from { transform: translate(0, 0) scale(1); }
+            to { transform: translate(-36px, 28px) scale(1.08); }
+        }
+
+        @keyframes floatOrbB {
+            from { transform: translate(0, 0) scale(1); }
+            to { transform: translate(32px, -24px) scale(1.06); }
+        }
+
+        .hero-grid {
+            position: relative;
+            z-index: 1;
+            display: grid;
+            grid-template-columns: 1.18fr 0.82fr;
+            gap: 52px;
+            align-items: center;
+        }
+
+        .hero-counter-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 7px 16px 7px 10px;
+            border-radius: var(--radius-pill);
+            background: rgba(255, 255, 255, 0.86);
+            border: 1px solid rgba(198, 155, 60, 0.32);
+            box-shadow: var(--shadow-xs);
+            margin-bottom: 14px;
+            cursor: pointer;
+            transition: transform 0.25s var(--ease-out), box-shadow 0.25s ease;
+        }
+
+        .hero-counter-pill:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .hero-counter-badge {
+            display: inline-flex;
+            align-items: baseline;
+            gap: 1px;
+            padding: 4px 11px;
+            border-radius: var(--radius-pill);
+            background: linear-gradient(135deg, var(--forest) 0%, var(--forest-mid) 100%);
+            color: #FFFFFF;
+            font-family: var(--font-display);
+            font-size: 0.92rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+        }
+
+        .hero-counter-plus {
+            color: var(--gold-bright);
+        }
+
+        .hero-counter-label {
+            font-size: 0.82rem;
+            font-weight: 500;
+            color: var(--ink-soft);
+        }
+
+        .hero-reg-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 7px 15px;
+            border-radius: var(--radius-pill);
+            background: var(--forest-soft);
+            color: var(--forest);
+            font-size: 0.8rem;
+            font-weight: 500;
+            margin-bottom: 22px;
+        }
+
+        .hero-reg-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--gold);
+            box-shadow: 0 0 0 4px rgba(198, 155, 60, 0.2);
+        }
+
+        .hero-title {
+            font-family: var(--font-display);
+            font-size: clamp(2.35rem, 4.6vw, 3.65rem);
+            font-weight: 700;
+            line-height: 1.1;
+            letter-spacing: -0.03em;
+            color: var(--ink);
+            margin-bottom: 20px;
+        }
+
+        .hero-title-line {
+            display: block;
+            overflow: hidden;
+        }
+
+        .hero-title-line > span {
+            display: inline-block;
+        }
+
+        .hero-sub {
+            font-size: 1.08rem;
+            color: var(--muted);
+            max-width: 560px;
+            margin-bottom: 30px;
+            line-height: 1.72;
+        }
+
+        .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 14px;
+        }
+
+        /* Hero entrance choreography */
+        .hero-anim {
+            opacity: 0;
+            transform: translateY(20px);
+            animation: heroReveal 0.75s var(--ease-out) forwards;
+        }
+
+        .hero-d1 { animation-delay: 0.06s; }
+        .hero-d2 { animation-delay: 0.14s; }
+        .hero-d3 { animation-delay: 0.22s; }
+        .hero-d4 { animation-delay: 0.32s; }
+        .hero-d5 { animation-delay: 0.42s; }
+        .hero-d6 { animation-delay: 0.50s; }
+
+        @keyframes heroReveal {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero-quote-card {
+            padding: 36px 32px;
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.25s var(--ease-out), box-shadow 0.25s ease;
+        }
+
+        .hero-quote-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 150px;
+            height: 150px;
+            background: radial-gradient(circle, rgba(198, 155, 60, 0.22) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .quote-icon-badge {
+            width: 48px;
+            height: 48px;
+            border-radius: 14px;
+            background: var(--forest-soft);
+            color: var(--forest);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 22px;
+        }
+
+        .hero-quote-text {
+            font-family: var(--font-display);
+            font-size: 1.55rem;
+            font-weight: 600;
+            line-height: 1.3;
+            color: var(--forest);
+            margin-bottom: 16px;
+        }
+
+        .hero-quote-body {
+            font-size: 0.95rem;
+            color: var(--muted);
+            margin-bottom: 24px;
+        }
+
+        .hero-quote-foot {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding-top: 18px;
+            border-top: 1px solid var(--border);
+            font-size: 0.8rem;
+            color: var(--muted);
+        }
+
+        .hero-quote-foot strong {
+            color: var(--forest);
+            font-weight: 600;
+        }
+
+        /* =====================================================================
+           8. INFINITE MARQUEE STRIP & STAT CARDS
+           ===================================================================== */
+        .marquee-band {
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+            background: rgba(255, 255, 255, 0.55);
+            padding: 16px 0;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .marquee-track {
+            display: flex;
+            width: max-content;
+            gap: 44px;
+            animation: marqueeScroll 32s linear infinite;
+        }
+
+        .marquee-band:hover .marquee-track {
+            animation-play-state: paused;
+        }
+
+        .marquee-item {
+            display: inline-flex;
+            align-items: center;
+            gap: 14px;
+            font-family: var(--font-display);
+            font-size: 0.86rem;
+            font-weight: 500;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: var(--forest);
+            white-space: nowrap;
+        }
+
+        .marquee-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--gold);
+        }
+
+        @keyframes marqueeScroll {
+            from { transform: translateX(0); }
+            to { transform: translateX(-50%); }
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            margin-top: 52px;
+        }
+
+        .stat-card {
+            padding: 26px 22px;
+            text-align: left;
+            transition: transform 0.3s var(--ease-out), box-shadow 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .stat-value {
+            font-family: var(--font-display);
+            font-size: 2.15rem;
+            font-weight: 700;
+            letter-spacing: -0.03em;
+            color: var(--forest);
+            line-height: 1.1;
+            margin-bottom: 8px;
+        }
+
+        .stat-value .stat-suffix {
+            color: var(--gold);
+        }
+
+        .stat-title {
+            font-family: var(--font-display);
+            font-size: 0.92rem;
+            font-weight: 600;
+            color: var(--ink);
+            margin-bottom: 4px;
+        }
+
+        .stat-desc {
+            font-size: 0.83rem;
+            color: var(--muted);
+        }
+
+        /* =====================================================================
+           9. INITIATIVES, STORY & TRUSTEES SECTIONS
+           ===================================================================== */
+        .section-header-row {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            gap: 24px;
+            margin-bottom: 42px;
+            flex-wrap: wrap;
+        }
+
+        .cards-grid-3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+
+        .initiative-card {
+            padding: 32px 28px;
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.28s var(--ease-out), box-shadow 0.28s ease, border-color 0.28s ease;
+        }
+
+        .initiative-card:hover {
+            border-color: rgba(198, 155, 60, 0.45);
+            box-shadow: var(--shadow-md);
+        }
+
+        .card-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 14px;
+            background: var(--forest-soft);
+            color: var(--forest);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 22px;
+            transition: background 0.3s ease, color 0.3s ease;
+        }
+
+        .initiative-card:hover .card-icon {
+            background: var(--forest);
+            color: var(--gold-bright);
+        }
+
+        .card-title {
+            font-family: var(--font-display);
+            font-size: 1.16rem;
+            font-weight: 600;
+            color: var(--ink);
+            margin-bottom: 10px;
+        }
+
+        .card-body {
+            font-size: 0.94rem;
+            color: var(--muted);
+            flex: 1;
+            margin-bottom: 20px;
+        }
+
+        /* Story Grid */
+        .story-grid {
+            display: grid;
+            grid-template-columns: 1.15fr 0.85fr;
+            gap: 36px;
+            align-items: start;
+        }
+
+        .story-card {
+            padding: 36px;
+        }
+
+        .story-card p {
+            color: var(--ink-soft);
+            margin-bottom: 16px;
+            font-size: 0.98rem;
+        }
+
+        .story-card p:last-child {
+            margin-bottom: 0;
+        }
+
+        .mission-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .mission-box {
+            padding: 28px;
+        }
+
+        .mission-box h3 {
+            font-family: var(--font-display);
+            font-size: 1.08rem;
+            font-weight: 600;
+            color: var(--forest);
+            margin-bottom: 10px;
+        }
+
+        .mission-box p {
+            font-size: 0.93rem;
+            color: var(--muted);
+        }
+
+        .reg-strip {
+            margin-top: 24px;
+            padding: 18px 22px;
+            border-radius: var(--radius-md);
+            background: var(--forest-soft);
+            border: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+            font-size: 0.88rem;
+        }
+
+        .reg-strip strong {
+            font-family: var(--font-display);
+            color: var(--forest);
+        }
+
+        /* Founder Feature & Trustees Grid */
+        .founder-card {
+            padding: 34px;
+            display: grid;
+            grid-template-columns: auto 1fr;
+            gap: 28px;
+            align-items: center;
+            margin-bottom: 32px;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.92) 0%, rgba(242, 236, 225, 0.72) 100%);
+        }
+
+        .avatar-frame {
+            width: 88px;
+            height: 88px;
+            border-radius: 50%;
+            overflow: hidden;
+            position: relative;
+            background: linear-gradient(135deg, var(--forest) 0%, var(--forest-mid) 100%);
+            color: var(--gold-bright);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: var(--font-display);
+            font-size: 1.45rem;
+            font-weight: 600;
+            border: 3px solid rgba(198, 155, 60, 0.45);
+            box-shadow: var(--shadow-sm);
+            flex-shrink: 0;
+        }
+
+        .avatar-frame.avatar-lg {
+            width: 108px;
+            height: 108px;
+            font-size: 1.75rem;
+        }
+
+        .avatar-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: top;
+            position: absolute;
+            inset: 0;
+        }
+
+        .trustees-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+        }
+
+        .trustee-card {
+            padding: 28px 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            transition: transform 0.28s var(--ease-out), box-shadow 0.28s ease;
+        }
+
+        .trustee-card:hover {
+            box-shadow: var(--shadow-md);
+        }
+
+        .trustee-head {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .trustee-name {
+            font-family: var(--font-display);
+            font-size: 1.05rem;
+            font-weight: 600;
+            color: var(--ink);
+            line-height: 1.25;
+        }
+
+        .trustee-role {
+            font-size: 0.78rem;
+            font-weight: 600;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-top: 3px;
+        }
+
+        .trustee-bio {
+            font-size: 0.9rem;
+            color: var(--muted);
+        }
+
+        /* Closing CTA Band */
+        .cta-band {
+            padding: 64px 44px;
+            border-radius: var(--radius-lg);
+            background: linear-gradient(135deg, var(--forest) 0%, #1C4737 60%, #102B22 100%);
+            color: #FFFFFF;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 32px;
+            flex-wrap: wrap;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .cta-band::after {
+            content: '';
+            position: absolute;
+            right: -60px;
+            top: -80px;
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(198, 155, 60, 0.26) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .cta-band h2 {
+            font-family: var(--font-display);
+            font-size: clamp(1.55rem, 2.8vw, 2.15rem);
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .cta-band p {
+            color: rgba(255, 255, 255, 0.8);
+            max-width: 540px;
+        }
+
+        .cta-band-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* =====================================================================
+           10. SUB-PAGES: WHAT WE DO, GALLERY & CONTACT
+           ===================================================================== */
+        .page-banner {
+            padding: 68px 0 42px;
+            border-bottom: 1px solid var(--border);
+            background: linear-gradient(180deg, rgba(242, 236, 225, 0.55) 0%, rgba(250, 247, 241, 0) 100%);
+        }
+
+        .notice-callout {
+            margin-top: 28px;
+            padding: 20px 24px;
+            border-radius: var(--radius-md);
+            background: var(--gold-soft);
+            border: 1px solid rgba(198, 155, 60, 0.35);
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+            font-size: 0.93rem;
+            color: var(--ink);
+        }
+
+        .application-box {
+            margin-top: 40px;
+            padding: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 28px;
+            flex-wrap: wrap;
+        }
+
+        /* Gallery Filters & Grid */
+        .filter-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 32px;
+        }
+
+        .filter-pill {
+            padding: 9px 18px;
+            border-radius: var(--radius-pill);
+            border: 1px solid var(--border-strong);
+            background: rgba(255, 255, 255, 0.78);
+            color: var(--ink-soft);
+            font-family: var(--font-display);
+            font-size: 0.84rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.24s ease;
+        }
+
+        .filter-pill:hover {
+            border-color: var(--forest);
+            color: var(--forest);
+        }
+
+        .filter-pill.active {
+            background: var(--forest);
+            color: #FFFFFF;
+            border-color: var(--forest);
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+
+        .gallery-card {
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.32s var(--ease-out), box-shadow 0.32s ease;
+        }
+
+        .gallery-card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .gallery-media {
+            position: relative;
+            height: 230px;
+            background: linear-gradient(145deg, #EAE3D5 0%, #DFD5C2 100%);
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .gallery-media img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.55s var(--ease-out);
+            position: relative;
+            z-index: 1;
+        }
+
+        .gallery-card:hover .gallery-media img {
+            transform: scale(1.06);
+        }
+
+        .gallery-placeholder {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            color: var(--forest);
+            padding: 20px;
+            text-align: center;
+        }
+
+        .gallery-placeholder span {
+            font-family: var(--font-display);
+            font-size: 0.76rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--muted);
+        }
+
+        .gallery-meta {
+            padding: 20px 22px;
+            background: rgba(255, 255, 255, 0.88);
+            flex: 1;
+        }
+
+        .gallery-cat {
+            font-family: var(--font-display);
+            font-size: 0.72rem;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 6px;
+        }
+
+        .gallery-title {
+            font-family: var(--font-display);
+            font-size: 1.02rem;
+            font-weight: 600;
+            color: var(--ink);
+            margin-bottom: 6px;
+        }
+
+        .gallery-desc {
+            font-size: 0.86rem;
+            color: var(--muted);
+        }
+
+        /* Contact Layout */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 0.92fr 1.08fr;
+            gap: 32px;
+            align-items: start;
+        }
+
+        .contact-info-card {
+            padding: 34px;
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .contact-row {
+            display: flex;
+            align-items: flex-start;
+            gap: 16px;
+        }
+
+        .contact-row-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            background: var(--forest-soft);
+            color: var(--forest);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .contact-row h4 {
+            font-family: var(--font-display);
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--muted);
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            margin-bottom: 4px;
+        }
+
+        .contact-row p, .contact-row a {
+            font-size: 0.98rem;
+            color: var(--ink);
+            font-weight: 500;
+        }
+
+        .contact-form-card {
+            padding: 36px;
+            position: relative;
+        }
+
+        .form-grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        .form-group label {
+            display: block;
+            font-family: var(--font-display);
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: var(--ink-soft);
+            margin-bottom: 7px;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--border-strong);
+            background: rgba(255, 255, 255, 0.92);
+            color: var(--ink);
+            outline: none;
+            transition: border-color 0.22s ease, box-shadow 0.22s ease, background 0.22s ease;
+        }
+
+        .form-control:focus {
+            border-color: var(--forest);
+            background: #FFFFFF;
+            box-shadow: 0 0 0 4px rgba(19, 51, 40, 0.09);
+        }
+
+        textarea.form-control {
+            resize: vertical;
+            min-height: 118px;
+        }
+
+        .form-alert {
+            display: none;
+            padding: 12px 15px;
+            border-radius: var(--radius-sm);
+            font-size: 0.88rem;
+            margin-bottom: 16px;
+        }
+
+        .form-alert.error {
+            display: block;
+            background: var(--danger-soft);
+            color: var(--danger);
+            border: 1px solid rgba(184, 58, 58, 0.24);
+        }
+
+        .contact-success-box {
+            display: none;
+            text-align: center;
+            padding: 36px 20px;
+        }
+
+        .contact-success-box.show {
+            display: block;
+            animation: pageEnter 0.45s var(--ease-out) forwards;
+        }
+
+        .check-circle {
+            width: 68px;
+            height: 68px;
+            margin: 0 auto 18px;
+            border-radius: 50%;
+            background: var(--success-soft);
+            color: var(--success);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .check-path {
+            stroke-dasharray: 60;
+            stroke-dashoffset: 60;
+            animation: drawCheck 0.6s 0.15s var(--ease-out) forwards;
+        }
+
+        @keyframes drawCheck {
+            to { stroke-dashoffset: 0; }
+        }
+
+        /* =====================================================================
+           11. SCROLL REVEAL VARIANTS
+           ===================================================================== */
+        .reveal, .reveal-left, .reveal-right, .reveal-scale {
+            opacity: 0;
+            transition: opacity 0.72s var(--ease-out), transform 0.72s var(--ease-out);
+            will-change: opacity, transform;
+        }
+
+        .reveal { transform: translateY(26px); }
+        .reveal-left { transform: translateX(-28px); }
+        .reveal-right { transform: translateX(28px); }
+        .reveal-scale { transform: scale(0.95); }
+
+        .reveal.is-visible,
+        .reveal-left.is-visible,
+        .reveal-right.is-visible,
+        .reveal-scale.is-visible {
+            opacity: 1;
+            transform: translate(0, 0) scale(1);
+        }
+
+        /* =====================================================================
+           12. FOOTER
+           ===================================================================== */
+        .site-footer {
+            background: var(--forest);
+            color: rgba(255, 255, 255, 0.82);
+            padding: 64px 0 32px;
+            margin-top: 40px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1.35fr 0.85fr 1fr;
+            gap: 40px;
+            padding-bottom: 40px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+        }
+
+        .footer-brand {
+            font-family: var(--font-display);
+            font-size: 1.15rem;
+            font-weight: 700;
+            letter-spacing: 0.04em;
+            color: #FFFFFF;
+            margin-bottom: 12px;
+        }
+
+        .footer-col h4 {
+            font-family: var(--font-display);
+            font-size: 0.82rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--gold-bright);
+            margin-bottom: 14px;
+        }
+
+        .footer-links {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .footer-links a {
+            font-size: 0.92rem;
+            color: rgba(255, 255, 255, 0.78);
+            cursor: pointer;
+            transition: color 0.2s ease;
+        }
+
+        .footer-links a:hover {
+            color: var(--gold-bright);
+        }
+
+        .footer-bottom {
+            padding-top: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 14px;
+            font-size: 0.84rem;
+            color: rgba(255, 255, 255, 0.65);
+        }
+
+        /* =====================================================================
+           13. LIGHTBOX, CONFIRM MODAL & TOAST
+           ===================================================================== */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(14, 28, 23, 0.72);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            z-index: 2000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .modal-backdrop.open {
+            display: flex;
+            animation: fadeIn 0.24s ease forwards;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .lightbox-dialog {
+            background: var(--bg-ivory);
+            border-radius: var(--radius-lg);
+            max-width: 780px;
+            width: 100%;
+            overflow: hidden;
+            position: relative;
+            box-shadow: var(--shadow-lg);
+            animation: zoomIn 0.35s var(--ease-spring) forwards;
+        }
+
+        @keyframes zoomIn {
+            from { opacity: 0; transform: scale(0.92); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .lightbox-close {
+            position: absolute;
+            top: 14px;
+            right: 14px;
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            border: 1px solid var(--border);
+            background: rgba(255, 255, 255, 0.92);
+            color: var(--forest);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 2;
+        }
+
+        .lightbox-stage {
+            background: #EDE7DA;
+            min-height: 260px;
+            max-height: 62vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .lightbox-stage img {
+            width: 100%;
+            max-height: 62vh;
+            object-fit: contain;
+        }
+
+        .lightbox-info {
+            padding: 22px 26px;
+        }
+
+        .confirm-dialog {
+            background: #FFFFFF;
+            border-radius: var(--radius-lg);
+            max-width: 420px;
+            width: 100%;
+            padding: 28px;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            z-index: 2500;
+            background: var(--forest);
+            color: #FFFFFF;
+            padding: 13px 20px;
+            border-radius: var(--radius-pill);
+            font-family: var(--font-display);
+            font-size: 0.86rem;
+            box-shadow: var(--shadow-md);
+            opacity: 0;
+            transform: translateY(16px);
+            pointer-events: none;
+            transition: opacity 0.28s ease, transform 0.28s var(--ease-out);
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* =====================================================================
+           14. PRIVATE /ADMIN CMS PORTAL STYLES
+           ===================================================================== */
+        body.admin-mode .site-header,
+        body.admin-mode .site-footer,
+        body.admin-mode .scroll-progress-track {
+            display: none !important;
+        }
+
+        .admin-login-wrap {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 20px;
+        }
+
+        .admin-login-card {
+            width: 100%;
+            max-width: 430px;
+            padding: 38px 32px;
+            text-align: center;
+        }
+
+        .admin-shell {
+            min-height: 100vh;
+            padding: 32px 0 64px;
+        }
+
+        .admin-topbar {
+            padding: 20px 26px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .admin-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 24px;
+        }
+
+        .admin-tab-btn {
+            padding: 10px 18px;
+            border-radius: var(--radius-pill);
+            border: 1px solid var(--border-strong);
+            background: rgba(255, 255, 255, 0.8);
+            color: var(--ink-soft);
+            font-family: var(--font-display);
+            font-size: 0.84rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.22s ease;
+        }
+
+        .admin-tab-btn.active {
+            background: var(--forest);
+            color: #FFFFFF;
+            border-color: var(--forest);
+        }
+
+        .admin-panel {
+            display: none;
+            padding: 30px;
+        }
+
+        .admin-panel.active {
+            display: block;
+        }
+
+        .admin-section-title {
+            font-family: var(--font-display);
+            font-size: 1.12rem;
+            font-weight: 600;
+            color: var(--forest);
+            margin-bottom: 16px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .admin-item-card {
+            padding: 20px;
+            border-radius: var(--radius-md);
+            background: rgba(250, 247, 241, 0.85);
+            border: 1px solid var(--border);
+            margin-bottom: 16px;
+        }
+
+        .admin-photo-row {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            flex-wrap: wrap;
+            margin-bottom: 14px;
+        }
+
+        .admin-thumb {
+            width: 64px;
+            height: 64px;
+            border-radius: 50%;
+            object-fit: cover;
+            object-position: top;
+            background: var(--forest-soft);
+            border: 2px solid var(--border-strong);
+        }
+
+        .admin-thumb.rect {
+            width: 96px;
+            height: 64px;
+            border-radius: 10px;
+        }
+
+        .confetti-piece {
+            position: fixed;
+            width: 9px;
+            height: 9px;
+            z-index: 3000;
+            pointer-events: none;
+            border-radius: 2px;
+        }
+
+        /* =====================================================================
+           15. RESPONSIVE BREAKPOINTS & REDUCED MOTION
+           ===================================================================== */
+        @media (max-width: 992px) {
+            .desktop-nav,
+            .header-actions {
+                display: none;
+            }
+            .mobile-toggle {
+                display: inline-flex;
+            }
+            .hero-grid,
+            .story-grid,
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .cards-grid-3,
+            .trustees-grid,
+            .gallery-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .footer-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .section-pad {
+                padding: 60px 0;
+            }
+            .hero-section {
+                padding: 40px 0 60px;
+            }
+            .stats-grid,
+            .cards-grid-3,
+            .trustees-grid,
+            .gallery-grid,
+            .form-grid-2,
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+            .founder-card {
+                grid-template-columns: 1fr;
+                text-align: center;
+                justify-items: center;
+            }
+            .cta-band {
+                padding: 40px 24px;
+            }
+            .story-card,
+            .contact-info-card,
+            .contact-form-card,
+            .admin-panel {
+                padding: 24px 20px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+                scroll-behavior: auto !important;
+            }
+            .hero-anim, .reveal, .reveal-left, .reveal-right, .reveal-scale {
+                opacity: 1 !important;
+                transform: none !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Top Scroll Progress Indicator -->
+    <div class="scroll-progress-track" aria-hidden="true">
+        <div class="scroll-progress-bar" id="scroll-progress-bar"></div>
+    </div>
+
+    <!-- =========================================================================
+         STICKY HEADER (PUBLIC /MAIN SITE ONLY — ZERO ADMIN ENTRY POINTS)
+         ========================================================================= -->
+    <header class="site-header" id="site-header">
+        <div class="container header-inner">
+            <a class="brand-logo" onclick="navigateTo('home')" aria-label="Lama Trust Home">
+                <div class="brand-mark" aria-hidden="true">
+                    <!-- Minimal Rocket Emblem honoring V. Shunmugavelu's ISRO legacy -->
+                    <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/>
+                        <path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/>
+                        <path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/>
+                        <path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/>
+                    </svg>
+                </div>
+                <div class="brand-text-wrap">
+                    <span class="brand-name" id="live-brand-name">LAMA TRUST</span>
+                    <span class="brand-sub" id="live-brand-sub">BODINAYAKANUR · EST. 2015</span>
+                </div>
+            </a>
+
+            <nav class="desktop-nav" aria-label="Primary Navigation">
+                <a class="nav-link active" data-nav="home" onclick="navigateTo('home')">Home</a>
+                <a class="nav-link" data-nav="story" onclick="navigateToSection('our-story-section', 'story')">Our Story</a>
+                <a class="nav-link" data-nav="trustees" onclick="navigateToSection('trustees-section', 'trustees')">Trustees</a>
+                <a class="nav-link" data-nav="what-we-do" onclick="navigateTo('what-we-do')">What We Do</a>
+                <a class="nav-link" data-nav="gallery" onclick="navigateTo('gallery')">Gallery</a>
+                <a class="nav-link" data-nav="contact" onclick="navigateTo('contact')">Contact</a>
+            </nav>
+
+            <div class="header-actions">
+                <a href="documents/Lama Trust application New.pdf" download="Lama Trust application New.pdf" class="btn btn-primary header-cta live-pdf-link" data-magnetic>
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                        <polyline points="7 10 12 15 17 10"/>
+                        <line x1="12" y1="15" x2="12" y2="3"/>
+                    </svg>
+                    Download Application PDF
+                </a>
+            </div>
+
+            <button type="button" class="mobile-toggle" id="mobile-toggle" aria-label="Toggle Menu" onclick="toggleMobileMenu()">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                    <line x1="4" y1="7" x2="20" y2="7"/>
+                    <line x1="4" y1="12" x2="20" y2="12"/>
+                    <line x1="4" y1="17" x2="20" y2="17"/>
+                </svg>
+            </button>
+        </div>
+
+        <div class="mobile-drawer" id="mobile-drawer">
+            <a class="nav-link" data-nav="home" onclick="navigateTo('home'); closeMobileMenu();">Home</a>
+            <a class="nav-link" data-nav="story" onclick="navigateToSection('our-story-section', 'story'); closeMobileMenu();">Our Story</a>
+            <a class="nav-link" data-nav="trustees" onclick="navigateToSection('trustees-section', 'trustees'); closeMobileMenu();">Trustees</a>
+            <a class="nav-link" data-nav="what-we-do" onclick="navigateTo('what-we-do'); closeMobileMenu();">What We Do</a>
+            <a class="nav-link" data-nav="gallery" onclick="navigateTo('gallery'); closeMobileMenu();">Gallery</a>
+            <a class="nav-link" data-nav="contact" onclick="navigateTo('contact'); closeMobileMenu();">Contact</a>
+            <div class="mobile-drawer-cta">
+                <a href="documents/Lama Trust application New.pdf" download="Lama Trust application New.pdf" class="btn btn-primary live-pdf-link" onclick="closeMobileMenu()">
+                    Download Application PDF
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- =========================================================================
+         MAIN CONTENT VIEWS
+         ========================================================================= -->
+    <main>
+        <!-- VIEW 1: HOME PAGE -->
+        <section id="view-home" class="page-view active">
+            <!-- Hero Section -->
+            <div class="hero-section">
+                <div class="hero-orb hero-orb-1" aria-hidden="true"></div>
+                <div class="hero-orb hero-orb-2" aria-hidden="true"></div>
+
+                <div class="container">
+                    <div class="hero-grid">
+                        <div>
+                            <!-- 400+ Animated Counter Pill -->
+                            <div class="hero-counter-pill hero-anim hero-d1" onclick="replayHeroCounter()" title="Click to replay counter">
+                                <span class="hero-counter-badge">
+                                    <span id="hero-counter-num">0</span><span class="hero-counter-plus" id="hero-counter-suffix">+</span>
+                                </span>
+                                <span class="hero-counter-label" id="live-hero-counter-label">Lives &amp; Students Supported</span>
+                            </div>
+
+                            <!-- Registration Pill -->
+                            <div class="hero-anim hero-d2">
+                                <div class="hero-reg-pill">
+                                    <span class="hero-reg-dot"></span>
+                                    <span id="live-hero-reg-pill">Registered Charitable Trust · Est. 2015 · Bodinayakanur</span>
+                                </div>
+                            </div>
+
+                            <!-- Split-Line Hero Headline -->
+                            <h1 class="hero-title">
+                                <span class="hero-title-line"><span class="hero-anim hero-d3" id="live-hero-line1">Hope begins here.</span></span>
+                                <span class="hero-title-line"><span class="hero-anim hero-d4 gradient-text" id="live-hero-line2">Empowering minds, changing lives.</span></span>
+                            </h1>
+
+                            <p class="hero-sub hero-anim hero-d5" id="live-hero-sub">
+                                Lama Trust is a self-funded, family-run charitable organization in Bodinayakanur, Tamil Nadu, dedicated to supporting higher education and essential healthcare for underserved communities.
+                            </p>
+
+                            <div class="hero-actions hero-anim hero-d6">
+                                <button type="button" class="btn btn-primary" data-magnetic onclick="navigateTo('what-we-do')">
+                                    Explore What We Do
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                                </button>
+                                <a href="documents/Lama Trust application New.pdf" download="Lama Trust application New.pdf" class="btn btn-secondary live-pdf-link" data-magnetic>
+                                    Download Application PDF
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- Glassmorphic Quote Card -->
+                        <div class="glass-card hero-quote-card hero-anim hero-d4" data-tilt>
+                            <div class="quote-icon-badge" aria-hidden="true">
+                                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/>
+                                </svg>
+                            </div>
+                            <blockquote class="hero-quote-text" id="live-quote-title">“Small drops make an ocean.”</blockquote>
+                            <p class="hero-quote-body" id="live-quote-body">
+                                Established in loving memory of S. Lalitha (Lalitha Amma — “LAMA”), carrying forward a quiet, sustained commitment to uplift families through college education and medical relief.
+                            </p>
+                            <div class="hero-quote-foot">
+                                <span id="live-quote-foot-left">Founded March 2015</span>
+                                <strong id="live-quote-foot-right">100% Self-Funded Family Trust</strong>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 4 Glassmorphic Impact Stat Cards -->
+                    <div class="stats-grid" id="live-stats-grid"></div>
+                </div>
+            </div>
+
+            <!-- Infinite Marquee Strip -->
+            <div class="marquee-band" aria-hidden="true">
+                <div class="marquee-track" id="live-marquee-track"></div>
+            </div>
+
+            <!-- Core Initiatives Section -->
+            <div class="section-pad">
+                <div class="container">
+                    <div class="section-header-row reveal">
+                        <div>
+                            <span class="eyebrow-label">Core Focus Areas</span>
+                            <h2 class="section-heading">How We Help</h2>
+                            <p class="section-sub">Practical, direct assistance focused on higher education, medical relief, and local charitable institutions.</p>
+                        </div>
+                        <button type="button" class="text-link" onclick="navigateTo('what-we-do')">
+                            View eligibility &amp; programs &rarr;
+                        </button>
+                    </div>
+                    <div class="cards-grid-3" id="live-home-initiatives"></div>
+                </div>
+            </div>
+
+            <!-- Integrated Our Story, Mission & Vision Section -->
+            <div class="section-pad section-sand" id="our-story-section">
+                <div class="container">
+                    <div class="reveal" style="margin-bottom: 36px;">
+                        <span class="eyebrow-label">Our Heritage</span>
+                        <h2 class="section-heading" id="live-story-heading">Our Story, Mission &amp; Vision</h2>
+                        <p class="section-sub" id="live-story-sub">A family-run initiative rooted in Bodinayakanur, committed to education and healthcare since 2015.</p>
+                    </div>
+
+                    <div class="story-grid">
+                        <div class="glass-card story-card reveal-left">
+                            <span class="eyebrow-label">Origin</span>
+                            <div id="live-story-paragraphs"></div>
+                            <div class="reg-strip">
+                                <span>Registered Charitable Trust</span>
+                                <strong>Reg No: <span class="live-reg-no">AABTL2570P/05/16-17/T-0623</span></strong>
+                            </div>
+                        </div>
+
+                        <div class="mission-stack reveal-right">
+                            <div class="glass-card mission-box" data-tilt>
+                                <span class="eyebrow-label">Purpose</span>
+                                <h3>Our Mission</h3>
+                                <p id="live-mission-text"></p>
+                            </div>
+                            <div class="glass-card mission-box" data-tilt>
+                                <span class="eyebrow-label">Aspiration</span>
+                                <h3>Our Vision</h3>
+                                <p id="live-vision-text"></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Integrated Founder & Board of Trustees Section -->
+            <div class="section-pad" id="trustees-section">
+                <div class="container">
+                    <div class="reveal" style="margin-bottom: 36px;">
+                        <span class="eyebrow-label">Governance &amp; Legacy</span>
+                        <h2 class="section-heading">Founder &amp; Board of Trustees</h2>
+                        <p class="section-sub">Carrying forward the founder's vision with transparency, personal stewardship, and family commitment.</p>
+                    </div>
+
+                    <!-- Founder Spotlight -->
+                    <div class="glass-card founder-card reveal-scale" id="live-founder-card"></div>
+
+                    <!-- Trustees Grid -->
+                    <div class="trustees-grid" id="live-trustees-grid"></div>
+                </div>
+            </div>
+
+            <!-- Closing CTA Band -->
+            <div class="section-pad" style="padding-top: 20px;">
+                <div class="container">
+                    <div class="cta-band reveal-scale">
+                        <div>
+                            <h2>Need assistance or have a question?</h2>
+                            <p>Download our official Education Financial Assistance application form or reach out directly to our team in Bodinayakanur.</p>
+                        </div>
+                        <div class="cta-band-actions">
+                            <a href="documents/Lama Trust application New.pdf" download="Lama Trust application New.pdf" class="btn btn-gold live-pdf-link" data-magnetic>
+                                Download Application PDF
+                            </a>
+                            <button type="button" class="btn btn-secondary" data-magnetic onclick="navigateTo('contact')">
+                                Contact Us
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- VIEW 2: WHAT WE DO -->
+        <section id="view-what-we-do" class="page-view">
+            <div class="page-banner">
+                <div class="container">
+                    <span class="eyebrow-label">Initiatives &amp; Eligibility</span>
+                    <h1 class="section-heading">What We Do</h1>
+                    <p class="section-sub">Direct, meaningful support focused on university education, essential healthcare, and local care institutions.</p>
+                </div>
+            </div>
+
+            <div class="section-pad">
+                <div class="container">
+                    <div class="cards-grid-3" id="live-programs-grid"></div>
+
+                    <div class="notice-callout reveal">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0; margin-top: 2px;">
+                            <circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>
+                        </svg>
+                        <div>
+                            <strong>Important Eligibility Note:</strong>
+                            <span id="live-school-note">Lama Trust focuses strictly on college and university-level higher education and does not provide funding for school education. Financial assistance is subject to availability of funds.</span>
+                        </div>
+                    </div>
+
+                    <div class="glass-card application-box reveal-scale">
+                        <div style="max-width: 620px;">
+                            <span class="eyebrow-label">Application Form</span>
+                            <h2 style="font-family: var(--font-display); font-size: 1.45rem; font-weight: 600; margin-bottom: 10px;">Apply for Education Financial Assistance</h2>
+                            <p style="color: var(--muted); font-size: 0.95rem;">
+                                Download the official PDF application form, attach the required self-attested college ID, bonafide certificate with fee structure, and latest mark sheet, and submit it to our Bodinayakanur office or email it to <strong class="live-contact-email">lamatrust2015@gmail.com</strong>.
+                            </p>
+                        </div>
+                        <a href="documents/Lama Trust application New.pdf" download="Lama Trust application New.pdf" class="btn btn-primary live-pdf-link" data-magnetic>
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                                <polyline points="7 10 12 15 17 10"/>
+                                <line x1="12" y1="15" x2="12" y2="3"/>
+                            </svg>
+                            Download Application PDF
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- VIEW 3: GALLERY -->
+        <section id="view-gallery" class="page-view">
+            <div class="page-banner">
+                <div class="container">
+                    <span class="eyebrow-label">Community Moments</span>
+                    <h1 class="section-heading">Gallery</h1>
+                    <p class="section-sub">Snapshots from our higher education sponsorships, medical relief efforts, and local institutional outreach.</p>
+                </div>
+            </div>
+
+            <div class="section-pad">
+                <div class="container">
+                    <div class="filter-bar" role="tablist" aria-label="Gallery Categories">
+                        <button type="button" class="filter-pill active" data-filter="all" onclick="filterGallery('all', this)">All</button>
+                        <button type="button" class="filter-pill" data-filter="education" onclick="filterGallery('education', this)">Education</button>
+                        <button type="button" class="filter-pill" data-filter="healthcare" onclick="filterGallery('healthcare', this)">Healthcare</button>
+                        <button type="button" class="filter-pill" data-filter="community" onclick="filterGallery('community', this)">Community</button>
+                    </div>
+
+                    <div class="gallery-grid" id="live-gallery-grid"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- VIEW 4: CONTACT -->
+        <section id="view-contact" class="page-view">
+            <div class="page-banner">
+                <div class="container">
+                    <span class="eyebrow-label">Reach Out</span>
+                    <h1 class="section-heading">Contact Us</h1>
+                    <p class="section-sub">Have a question about applications, eligibility, or trust correspondence? Send us a message below.</p>
+                </div>
+            </div>
+
+            <div class="section-pad">
+                <div class="container">
+                    <div class="contact-grid">
+                        <div class="glass-card contact-info-card reveal-left">
+                            <div class="contact-row">
+                                <div class="contact-row-icon" aria-hidden="true">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                                </div>
+                                <div>
+                                    <h4>Office Address</h4>
+                                    <p class="live-contact-address">3, Raju House, Kurangani Road, Bodinayakanur – 625513, Theni District, Tamil Nadu</p>
+                                </div>
+                            </div>
+
+                            <div class="contact-row">
+                                <div class="contact-row-icon" aria-hidden="true">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                                </div>
+                                <div>
+                                    <h4>Phone</h4>
+                                    <a class="live-contact-phone" href="tel:6369352283">6369352283</a>
+                                </div>
+                            </div>
+
+                            <div class="contact-row">
+                                <div class="contact-row-icon" aria-hidden="true">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                                </div>
+                                <div>
+                                    <h4>Email</h4>
+                                    <a class="live-contact-email" href="mailto:lamatrust2015@gmail.com">lamatrust2015@gmail.com</a>
+                                </div>
+                            </div>
+
+                            <div class="contact-row">
+                                <div class="contact-row-icon" aria-hidden="true">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+                                </div>
+                                <div>
+                                    <h4>Registration No.</h4>
+                                    <p class="live-reg-no">AABTL2570P/05/16-17/T-0623</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="glass-card contact-form-card reveal-right">
+                            <form id="contact-form" novalidate>
+                                <div class="form-alert" id="contact-error"></div>
+                                <div class="form-grid-2">
+                                    <div class="form-group">
+                                        <label for="contact-name">Full Name *</label>
+                                        <input type="text" id="contact-name" class="form-control" placeholder="Your full name" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="contact-email">Email Address *</label>
+                                        <input type="email" id="contact-email" class="form-control" placeholder="you@example.com" required>
+                                    </div>
+                                </div>
+
+                                <div class="form-grid-2">
+                                    <div class="form-group">
+                                        <label for="contact-phone">Phone Number</label>
+                                        <input type="tel" id="contact-phone" class="form-control" placeholder="Optional">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="contact-type">Inquiry Type</label>
+                                        <select id="contact-type" class="form-control">
+                                            <option value="Higher Education Support">Higher Education Support</option>
+                                            <option value="Medical Assistance">Medical Assistance</option>
+                                            <option value="Institutional Inquiry">Institutional Inquiry</option>
+                                            <option value="General Inquiry">General Inquiry</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="contact-message">Message *</label>
+                                    <textarea id="contact-message" class="form-control" placeholder="Tell us how we can help..." required></textarea>
+                                </div>
+
+                                <button type="submit" class="btn btn-primary" data-magnetic style="width: 100%;">
+                                    Send Message
+                                </button>
+                            </form>
+
+                            <div class="contact-success-box" id="contact-success">
+                                <div class="check-circle">
+                                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                        <polyline class="check-path" points="20 6 9 17 4 12"/>
+                                    </svg>
+                                </div>
+                                <h3 style="font-family: var(--font-display); font-size: 1.35rem; margin-bottom: 8px;">Message Received</h3>
+                                <p style="color: var(--muted); margin-bottom: 22px;">Thank you for reaching out to Lama Trust. Our team in Bodinayakanur will review your inquiry and respond shortly.</p>
+                                <button type="button" class="btn btn-secondary btn-sm" onclick="resetContactForm()">Send Another Message</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- VIEW 5: PRIVATE /ADMIN CMS PORTAL (HIDDEN FROM PUBLIC NAVIGATION) -->
+        <section id="view-admin" class="page-view">
+            <!-- Admin Login Gate -->
+            <div id="admin-login-gate" class="admin-login-wrap">
+                <div class="glass-card admin-login-card">
+                    <div class="brand-mark" style="margin: 0 auto 18px; width: 52px; height: 52px;">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+                            <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+                        </svg>
+                    </div>
+                    <span class="eyebrow-label" style="justify-content: center;">Private Route · /admin</span>
+                    <h1 style="font-family: var(--font-display); font-size: 1.45rem; font-weight: 600; margin-bottom: 8px;">Lama Trust Admin CMS</h1>
+                    <p style="font-size: 0.9rem; color: var(--muted); margin-bottom: 24px;">Enter the administrator passcode to manage website text, photos, trustees, and documents.</p>
+
+                    <form id="admin-login-form">
+                        <div class="form-alert" id="admin-login-error"></div>
+                        <div class="form-group" style="text-align: left;">
+                            <label for="admin-passcode-input">Passcode</label>
+                            <input type="password" id="admin-passcode-input" class="form-control" placeholder="Enter passcode" autocomplete="current-password" required>
+                            <small style="display: block; margin-top: 6px; font-size: 0.76rem; color: var(--muted-light);">Default passcode: <strong>2015</strong></small>
+                        </div>
+                        <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 6px;">Unlock Admin CMS</button>
+                    </form>
+
+                    <button type="button" class="text-link" style="margin-top: 20px;" onclick="exitAdminToMain()">&larr; Return to Public Site (/main)</button>
+                </div>
+            </div>
+
+            <!-- Admin Dashboard -->
+            <div id="admin-dashboard" class="admin-shell" style="display: none;">
+                <div class="container">
+                    <div class="admin-topbar glass-card">
+                        <div>
+                            <span class="eyebrow-label" style="margin-bottom: 4px;">Content Management</span>
+                            <h1 style="font-family: var(--font-display); font-size: 1.45rem; font-weight: 600; color: var(--ink);">Lama Trust Admin CMS</h1>
+                        </div>
+                        <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center;">
+                            <button type="button" class="btn btn-secondary btn-sm" onclick="exitAdminToMain()">&larr; Return to Public Site (/main)</button>
+                            <button type="button" class="btn btn-danger btn-sm" onclick="lockAdminPortal()">Lock / Sign Out</button>
+                            <button type="button" class="btn btn-primary btn-sm" onclick="saveAllAdminChanges()">Save All Changes</button>
+                        </div>
+                    </div>
+
+                    <div class="admin-tabs" role="tablist">
+                        <button type="button" class="admin-tab-btn active" onclick="switchAdminTab('hero', this)">1. Hero &amp; General</button>
+                        <button type="button" class="admin-tab-btn" onclick="switchAdminTab('stats', this)">2. Stats &amp; Programs</button>
+                        <button type="button" class="admin-tab-btn" onclick="switchAdminTab('story', this)">3. Story &amp; Mission</button>
+                        <button type="button" class="admin-tab-btn" onclick="switchAdminTab('trustees', this)">4. Founder &amp; Trustees</button>
+                        <button type="button" class="admin-tab-btn" onclick="switchAdminTab('gallery', this)">5. Gallery Manager</button>
+                        <button type="button" class="admin-tab-btn" onclick="switchAdminTab('contact', this)">6. Contact &amp; Backup</button>
+                    </div>
+
+                    <!-- Tab 1: Hero & General -->
+                    <div id="admin-tab-hero" class="admin-panel glass-card active">
+                        <h2 class="admin-section-title">Branding, Hero &amp; Application PDF</h2>
+                        <div class="form-grid-2">
+                            <div class="form-group">
+                                <label>Brand Name</label>
+                                <input type="text" id="edit-brand-name" class="form-control">
+                            </div>
+                            <div class="form-group">
+                                <label>Brand Subtitle</label>
+                                <input type="text" id="edit-brand-sub" class="form-control">
+                            </div>
+                        </div>
+                        <div class="form-grid-2">
+                            <div class="form-group">
+                                <label>Hero Counter Number (e.g. 400)</label>
+                                <input type="number" id="edit-hero-count" class="form-control">
+                            </div>
+                            <div class="form-group">
+                                <label>Hero Counter Label</label>
+                                <input type="text" id="edit-hero-count-label" class="form-control">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Registration Pill Text</label>
+                            <input type="text" id="edit-hero-reg-pill" class="form-control">
+                        </div>
+                        <div class="form-grid-2">
+                            <div class="form-group">
+                                <label>Headline Line 1</label>
+                                <input type="text" id="edit-hero-line1" class="form-control">
+                            </div>
+                            <div class="form-group">
+                                <label>Headline Line 2 (Gradient Accent)</label>
+                                <input type="text" id="edit-hero-line2" class="form-control">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Hero Subheadline</label>
+                            <textarea id="edit-hero-sub" class="form-control"></textarea>
+                        </div>
+                        <div class="form-grid-2">
+                            <div class="form-group">
+                                <label>Quote Card Headline</label>
+                                <input type="text" id="edit-quote-title" class="form-control">
+                            </div>
+                            <div class="form-group">
+                                <label>Application PDF Path / URL</label>
+                                <input type="text" id="edit-pdf-url" class="form-control">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Quote Card Description</label>
+                            <textarea id="edit-quote-body" class="form-control"></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label>Marquee Items (comma-separated)</label>
+                            <input type="text" id="edit-marquee-items" class="form-control">
+                        </div>
+                    </div>
+
+                    <!-- Tab 2: Stats & Programs -->
+                    <div id="admin-tab-stats" class="admin-panel glass-card">
+                        <h2 class="admin-section-title">Impact Statistics (4 Cards)</h2>
+                        <div id="admin-stats-list"></div>
+
+                        <h2 class="admin-section-title" style="margin-top: 28px;">Core Initiatives / What We Do</h2>
+                        <div id="admin-programs-list"></div>
+
+                        <div class="form-group" style="margin-top: 20px;">
+                            <label>School Education Eligibility Note</label>
+                            <textarea id="edit-school-note" class="form-control"></textarea>
+                        </div>
+                    </div>
+
+                    <!-- Tab 3: Story & Mission -->
+                    <div id="admin-tab-story" class="admin-panel glass-card">
+                        <h2 class="admin-section-title">Our Story, Mission &amp; Vision</h2>
+                        <div class="form-group">
+                            <label>Story Paragraph 1</label>
+                            <textarea id="edit-story-p1" class="form-control"></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label>Story Paragraph 2</label>
+                            <textarea id="edit-story-p2" class="form-control"></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label>Our Mission</label>
+                            <textarea id="edit-mission-text" class="form-control"></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label>Our Vision</label>
+                            <textarea id="edit-vision-text" class="form-control"></textarea>
+                        </div>
+                    </div>
+
+                    <!-- Tab 4: Founder & Trustees -->
+                    <div id="admin-tab-trustees" class="admin-panel glass-card">
+                        <h2 class="admin-section-title">Founder Profile</h2>
+                        <div id="admin-founder-editor"></div>
+
+                        <div style="display: flex; align-items: center; justify-content: space-between; margin: 28px 0 16px; padding-bottom: 10px; border-bottom: 1px solid var(--border);">
+                            <h2 style="font-family: var(--font-display); font-size: 1.12rem; font-weight: 600; color: var(--forest);">Board of Trustees</h2>
+                            <button type="button" class="btn btn-secondary btn-sm" onclick="addNewTrustee()">+ Add Trustee</button>
+                        </div>
+                        <div id="admin-trustees-list"></div>
+                    </div>
+
+                    <!-- Tab 5: Gallery Manager -->
+                    <div id="admin-tab-gallery" class="admin-panel glass-card">
+                        <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px; padding-bottom: 10px; border-bottom: 1px solid var(--border);">
+                            <h2 style="font-family: var(--font-display); font-size: 1.12rem; font-weight: 600; color: var(--forest);">Gallery Photos</h2>
+                            <button type="button" class="btn btn-secondary btn-sm" onclick="addNewGalleryItem()">+ Add Gallery Photo</button>
+                        </div>
+                        <div id="admin-gallery-list"></div>
+                    </div>
+
+                    <!-- Tab 6: Contact & Backup -->
+                    <div id="admin-tab-contact" class="admin-panel glass-card">
+                        <h2 class="admin-section-title">Contact Details &amp; Security</h2>
+                        <div class="form-group">
+                            <label>Office Address</label>
+                            <input type="text" id="edit-contact-address" class="form-control">
+                        </div>
+                        <div class="form-grid-2">
+                            <div class="form-group">
+                                <label>Phone Number</label>
+                                <input type="text" id="edit-contact-phone" class="form-control">
+                            </div>
+                            <div class="form-group">
+                                <label>Email Address</label>
+                                <input type="email" id="edit-contact-email" class="form-control">
+                            </div>
+                        </div>
+                        <div class="form-grid-2">
+                            <div class="form-group">
+                                <label>Registration Number</label>
+                                <input type="text" id="edit-reg-no" class="form-control">
+                            </div>
+                            <div class="form-group">
+                                <label>Admin Passcode</label>
+                                <input type="text" id="edit-admin-passcode" class="form-control">
+                            </div>
+                        </div>
+
+                        <h2 class="admin-section-title" style="margin-top: 28px;">Data Backup &amp; Reset</h2>
+                        <div style="display: flex; flex-wrap: wrap; gap: 12px;">
+                            <button type="button" class="btn btn-secondary btn-sm" onclick="exportSiteJson()">Export JSON Backup</button>
+                            <label class="btn btn-secondary btn-sm" style="margin: 0;">
+                                Import JSON Backup
+                                <input type="file" accept="application/json" style="display: none;" onchange="importSiteJson(event)">
+                            </label>
+                            <button type="button" class="btn btn-danger btn-sm" onclick="confirmResetDefaults()">Reset All to Defaults</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- =========================================================================
+         FOOTER (PUBLIC /MAIN SITE ONLY)
+         ========================================================================= -->
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <div class="footer-brand">LAMA TRUST</div>
+                    <p style="font-size: 0.9rem; max-width: 340px; line-height: 1.7;">
+                        A self-funded, family-run charitable trust in Bodinayakanur dedicated to sponsoring higher education and essential healthcare since 2015.
+                    </p>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Explore</h4>
+                    <ul class="footer-links">
+                        <li><a onclick="navigateTo('home')">Home</a></li>
+                        <li><a onclick="navigateToSection('our-story-section', 'story')">Our Story</a></li>
+                        <li><a onclick="navigateToSection('trustees-section', 'trustees')">Trustees</a></li>
+                        <li><a onclick="navigateTo('what-we-do')">What We Do</a></li>
+                        <li><a onclick="navigateTo('gallery')">Gallery</a></li>
+                        <li><a onclick="navigateTo('contact')">Contact</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Contact</h4>
+                    <ul class="footer-links">
+                        <li><span class="live-contact-address">3, Raju House, Kurangani Road, Bodinayakanur – 625513, Theni District, Tamil Nadu</span></li>
+                        <li><a class="live-contact-phone" href="tel:6369352283">6369352283</a></li>
+                        <li><a class="live-contact-email" href="mailto:lamatrust2015@gmail.com">lamatrust2015@gmail.com</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <span>&copy; <span id="current-year">2026</span> Lama Trust. All rights reserved.</span>
+                <span>Reg No: <span class="live-reg-no">AABTL2570P/05/16-17/T-0623</span></span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- =========================================================================
+         GALLERY LIGHTBOX MODAL
+         ========================================================================= -->
+    <div class="modal-backdrop" id="lightbox-modal" role="dialog" aria-modal="true" aria-labelledby="lightbox-title">
+        <div class="lightbox-dialog">
+            <button type="button" class="lightbox-close" aria-label="Close Lightbox" onclick="closeLightbox()">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                    <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+                </svg>
+            </button>
+            <div class="lightbox-stage">
+                <img id="lightbox-img" alt="" style="display: none;">
+                <div id="lightbox-fallback" style="display: none; text-align: center; padding: 48px 24px; color: var(--forest);">
+                    <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="margin: 0 auto 10px;">
+                        <rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/>
+                    </svg>
+                    <div style="font-family: var(--font-display); font-size: 0.85rem; color: var(--muted);">Add your local photo or upload via Admin CMS.</div>
+                </div>
+            </div>
+            <div class="lightbox-info">
+                <div class="gallery-cat" id="lightbox-cat"></div>
+                <h3 class="gallery-title" id="lightbox-title" style="font-size: 1.2rem;"></h3>
+                <p class="gallery-desc" id="lightbox-desc"></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- =========================================================================
+         CONFIRMATION MODAL & TOAST
+         ========================================================================= -->
+    <div class="modal-backdrop" id="confirm-modal" role="dialog" aria-modal="true">
+        <div class="confirm-dialog">
+            <h3 id="confirm-title" style="font-family: var(--font-display); font-size: 1.15rem; margin-bottom: 10px;">Confirm Action</h3>
+            <p id="confirm-message" style="font-size: 0.92rem; color: var(--muted); margin-bottom: 22px;"></p>
+            <div style="display: flex; justify-content: flex-end; gap: 10px;">
+                <button type="button" class="btn btn-secondary btn-sm" onclick="closeConfirmModal()">Cancel</button>
+                <button type="button" class="btn btn-danger btn-sm" id="confirm-ok-btn">Confirm</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <!-- =========================================================================
+         APPLICATION SCRIPT (STRICT ES MODULE — ZERO HTML COMMENTS INSIDE)
+         ========================================================================= -->
+    <script type="module">
+        const STORAGE_KEY = 'lamatrust_cms_data_v3';
+        const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        // 1. DEFAULT SITE DATA
+        const DEFAULT_DATA = {
+            brandName: 'LAMA TRUST',
+            brandSub: 'BODINAYAKANUR · EST. 2015',
+            pdfUrl: 'documents/Lama Trust application New.pdf',
+            regNo: 'AABTL2570P/05/16-17/T-0623',
+            adminPasscode: '2015',
+            heroCount: 400,
+            heroCountLabel: 'Lives & Students Supported',
+            heroRegPill: 'Registered Charitable Trust · Est. 2015 · Bodinayakanur',
+            heroLine1: 'Hope begins here.',
+            heroLine2: 'Empowering minds, changing lives.',
+            heroSub: 'Lama Trust is a self-funded, family-run charitable organization in Bodinayakanur, Tamil Nadu, dedicated to supporting higher education and essential healthcare for underserved communities.',
+            quoteTitle: '“Small drops make an ocean.”',
+            quoteBody: 'Established in loving memory of S. Lalitha (Lalitha Amma — “LAMA”), carrying forward a quiet, sustained commitment to uplift families through college education and medical relief.',
+            marqueeItems: [
+                'Higher Education Support',
+                'Medical Relief',
+                'Institutional Giving',
+                '100% Self-Funded Family Trust',
+                'Bodinayakanur · Since 2015'
+            ],
+            stats: [
+                { value: 11, suffix: '+', title: 'Years of Service', desc: 'Honoring S. Lalitha since March 2015' },
+                { value: 400, suffix: '+', title: 'Lives Touched', desc: 'Students & families assisted across Theni Dt.' },
+                { value: 3, suffix: '', title: 'Core Focus Areas', desc: 'College tuition, medical aid & care homes' },
+                { value: 100, suffix: '%', title: 'Self-Funded', desc: 'Sustained privately by the founding family' }
+            ],
+            programs: [
+                {
+                    icon: 'edu',
+                    title: 'Higher Education Support',
+                    desc: 'We sponsor college and university tuition fees for deserving students from underprivileged backgrounds, helping lift entire families toward a stronger future.'
+                },
+                {
+                    icon: 'med',
+                    title: 'Medical Bill Assistance',
+                    desc: 'We provide direct financial relief toward essential medical bills for individuals and families facing financial hardship during health emergencies.'
+                },
+                {
+                    icon: 'care',
+                    title: 'Institutional Giving',
+                    desc: 'We contribute regularly to local charitable institutions serving vulnerable communities, including old age homes, children’s homes, and hospitals.'
+                }
+            ],
+            schoolNote: 'Lama Trust focuses strictly on college and university-level higher education and does not provide funding for school education. Financial assistance is extended subject to availability of funds.',
+            storyP1: 'Lama Trust was established in March 2015 by V. Shunmugavelu, former Director at ISRO, following the passing of his wife, S. Lalitha. Named after her affectionate title — LAMA (Lalitha Amma) — the trust carries forward her enduring spirit of quiet generosity.',
+            storyP2: 'Based in the couple’s hometown of Bodinayakanur, Tamil Nadu, Lama Trust operates as a non-government, self-funded organization. Every initiative is sustained by the family’s ongoing commitment to making a tangible, lasting difference for those who need it most.',
+            missionText: 'To empower underserved communities through higher education and healthcare. We believe that educating even a single member of a family creates a ripple effect that uplifts generations. Our educational support focuses specifically on college and university students.',
+            visionText: 'A resilient community where education is a beacon of hope, healthcare is accessible to all, and every individual has an equal opportunity to thrive with dignity.',
+            founder: {
+                name: 'V. Shunmugavelu',
+                role: 'Founder (March 2015 – September 2019)',
+                bio: 'Former Director of ISRO. He established Lama Trust in 2015 in memory of his wife S. Lalitha and guided its foundational years until his passing in September 2019.',
+                photo: 'images/founder-shunmugavelu.jpg'
+            },
+            trustees: [
+                {
+                    name: 'Anitha Devanarayanan',
+                    role: 'Chairman (June 2023 – Present)',
+                    bio: 'IT consultant and niece of S. Lalitha. Coordinates trust operations and develops new initiatives to carry forward the trust’s legacy.',
+                    photo: 'images/trustee-anitha.jpg'
+                },
+                {
+                    name: 'Govindaraj',
+                    role: 'Trustee (Since 2015)',
+                    bio: 'Government officer in the Forestry Department and nephew of the founder. Plays an active role in managing the trust’s finances.',
+                    photo: 'images/trustee-govindaraj.jpg'
+                },
+                {
+                    name: 'Dr. S. Devanarayanan',
+                    role: 'Trustee (Since 2015)',
+                    bio: 'Dentist and Oral Surgeon practicing in the UK and India, nephew of S. Lalitha. Passionate about expanding medical care projects for the vulnerable.',
+                    photo: 'images/trustee-devanarayanan.jpg'
+                },
+                {
+                    name: 'Raju Narayanan',
+                    role: 'Trustee (Since 2015)',
+                    bio: 'Agriculturist and Managing Director of Raju Filling Station, nephew of S. Lalitha. Oversees on-ground project implementation and correspondence.',
+                    photo: 'images/trustee-raju.jpg'
+                },
+                {
+                    name: 'G. Abishek',
+                    role: 'Trustee (Since 2023)',
+                    bio: 'Mathematics graduate and grandson of the founder. As the youngest member of the board, he brings fresh energy to the trust’s mission.',
+                    photo: 'images/trustee-abishek.jpg'
+                }
+            ],
+            gallery: [
+                {
+                    title: 'College Tuition Fee Sponsorship',
+                    category: 'education',
+                    desc: 'Supporting undergraduate students with direct college tuition fee assistance.',
+                    photo: 'images/gallery-1.jpg'
+                },
+                {
+                    title: 'Medical Aid & Hospital Support',
+                    category: 'healthcare',
+                    desc: 'Helping families manage critical hospital and treatment expenses.',
+                    photo: 'images/gallery-2.jpg'
+                },
+                {
+                    title: 'Old Age Home Outreach',
+                    category: 'community',
+                    desc: 'Regular essential supplies and contributions to local elder care homes.',
+                    photo: 'images/gallery-3.jpg'
+                },
+                {
+                    title: 'Higher Education Milestones',
+                    category: 'education',
+                    desc: 'Celebrating first-generation graduates supported by Lama Trust.',
+                    photo: 'images/gallery-4.jpg'
+                },
+                {
+                    title: 'Children’s Home Contributions',
+                    category: 'community',
+                    desc: 'Supporting nutrition, care, and learning resources for local children’s homes.',
+                    photo: 'images/gallery-5.jpg'
+                },
+                {
+                    title: 'Preventative Care & Relief',
+                    category: 'healthcare',
+                    desc: 'Extending timely healthcare assistance across Bodinayakanur and Theni District.',
+                    photo: 'images/gallery-6.jpg'
+                }
+            ],
+            contactAddress: '3, Raju House, Kurangani Road, Bodinayakanur – 625513, Theni District, Tamil Nadu',
+            contactPhone: '6369352283',
+            contactEmail: 'lamatrust2015@gmail.com'
+        };
+
+        let siteData = loadSiteData();
+        let adminUnlocked = false;
+        let activeGalleryFilter = 'all';
+        let confirmCallback = null;
+
+        // 2. PERSISTENCE HELPERS
+        function loadSiteData() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (!raw) return structuredClone(DEFAULT_DATA);
+                const parsed = JSON.parse(raw);
+                return { ...structuredClone(DEFAULT_DATA), ...parsed };
+            } catch (e) {
+                return structuredClone(DEFAULT_DATA);
+            }
+        }
+
+        function persistSiteData() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(siteData));
+                return true;
+            } catch (e) {
+                showToast('Storage limit reached. Try smaller photos.');
+                return false;
+            }
+        }
+
+        // 3. UTILITIES
+        function getInitials(name) {
+            return (name || 'LT')
+                .replace(/Dr\.\s*/i, '')
+                .split(/\s+/)
+                .filter(Boolean)
+                .slice(0, 2)
+                .map(w => w[0].toUpperCase())
+                .join('');
+        }
+
+        function escapeHtml(str) {
+            return String(str || '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;');
+        }
+
+        function getProgramIconSvg(type) {
+            if (type === 'med') {
+                return '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>';
+            }
+            if (type === 'care') {
+                return '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>';
+            }
+            return '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>';
+        }
+
+        function showToast(msg) {
+            const el = document.getElementById('toast');
+            if (!el) return;
+            el.textContent = msg;
+            el.classList.add('show');
+            clearTimeout(el._timer);
+            el._timer = setTimeout(() => el.classList.remove('show'), 2800);
+        }
+
+        // 4. LIVE CONTENT RENDERER
+        function renderAllLiveContent() {
+            const setText = (id, val) => {
+                const el = document.getElementById(id);
+                if (el) el.textContent = val;
+            };
+
+            setText('live-brand-name', siteData.brandName);
+            setText('live-brand-sub', siteData.brandSub);
+            setText('live-hero-counter-label', siteData.heroCountLabel);
+            setText('live-hero-reg-pill', siteData.heroRegPill);
+            setText('live-hero-line1', siteData.heroLine1);
+            setText('live-hero-line2', siteData.heroLine2);
+            setText('live-hero-sub', siteData.heroSub);
+            setText('live-quote-title', siteData.quoteTitle);
+            setText('live-quote-body', siteData.quoteBody);
+            setText('live-school-note', siteData.schoolNote);
+            setText('live-mission-text', siteData.missionText);
+            setText('live-vision-text', siteData.visionText);
+
+            document.querySelectorAll('.live-reg-no').forEach(el => { el.textContent = siteData.regNo; });
+            document.querySelectorAll('.live-contact-address').forEach(el => { el.textContent = siteData.contactAddress; });
+            document.querySelectorAll('.live-contact-phone').forEach(el => {
+                el.textContent = siteData.contactPhone;
+                if (el.tagName === 'A') el.href = 'tel:' + siteData.contactPhone.replace(/\s+/g, '');
+            });
+            document.querySelectorAll('.live-contact-email').forEach(el => {
+                el.textContent = siteData.contactEmail;
+                if (el.tagName === 'A') el.href = 'mailto:' + siteData.contactEmail;
+            });
+            document.querySelectorAll('.live-pdf-link').forEach(el => {
+                el.href = siteData.pdfUrl;
+            });
+
+            // Story paragraphs
+            const storyEl = document.getElementById('live-story-paragraphs');
+            if (storyEl) {
+                storyEl.innerHTML = `<p>${escapeHtml(siteData.storyP1)}</p><p>${escapeHtml(siteData.storyP2)}</p>`;
+            }
+
+            // Marquee (duplicated twice for seamless infinite loop)
+            const marqueeEl = document.getElementById('live-marquee-track');
+            if (marqueeEl) {
+                const items = (siteData.marqueeItems || []).filter(Boolean);
+                const chunk = items.map(t => `<span class="marquee-item"><span class="marquee-dot"></span>${escapeHtml(t)}</span>`).join('');
+                marqueeEl.innerHTML = chunk + chunk + chunk;
+            }
+
+            // Stat Cards
+            const statsEl = document.getElementById('live-stats-grid');
+            if (statsEl) {
+                statsEl.innerHTML = (siteData.stats || []).map((st, idx) => `
+                    <div class="glass-card stat-card reveal" style="transition-delay: ${idx * 70}ms;" data-tilt>
+                        <div class="stat-value">
+                            <span class="count-up" data-target="${Number(st.value) || 0}">0</span><span class="stat-suffix">${escapeHtml(st.suffix)}</span>
+                        </div>
+                        <div class="stat-title">${escapeHtml(st.title)}</div>
+                        <div class="stat-desc">${escapeHtml(st.desc)}</div>
+                    </div>
+                `).join('');
+            }
+
+            // Initiatives & Programs
+            const progHtml = (siteData.programs || []).map((p, idx) => `
+                <div class="glass-card initiative-card reveal" style="transition-delay: ${idx * 80}ms;" data-tilt>
+                    <div class="card-icon">${getProgramIconSvg(p.icon)}</div>
+                    <h3 class="card-title">${escapeHtml(p.title)}</h3>
+                    <p class="card-body">${escapeHtml(p.desc)}</p>
+                    <button type="button" class="text-link" onclick="navigateTo('what-we-do')">Learn more &rarr;</button>
+                </div>
+            `).join('');
+
+            const homeInit = document.getElementById('live-home-initiatives');
+            const fullProg = document.getElementById('live-programs-grid');
+            if (homeInit) homeInit.innerHTML = progHtml;
+            if (fullProg) {
+                fullProg.innerHTML = (siteData.programs || []).map((p, idx) => `
+                    <div class="glass-card initiative-card reveal" style="transition-delay: ${idx * 80}ms;" data-tilt>
+                        <div class="card-icon">${getProgramIconSvg(p.icon)}</div>
+                        <h3 class="card-title">${escapeHtml(p.title)}</h3>
+                        <p class="card-body" style="margin-bottom: 0;">${escapeHtml(p.desc)}</p>
+                    </div>
+                `).join('');
+            }
+
+            // Founder Card
+            const founderEl = document.getElementById('live-founder-card');
+            if (founderEl && siteData.founder) {
+                const f = siteData.founder;
+                founderEl.innerHTML = `
+                    <div class="avatar-frame avatar-lg">
+                        <span>${escapeHtml(getInitials(f.name))}</span>
+                        ${f.photo ? `<img src="${escapeHtml(f.photo)}" alt="${escapeHtml(f.name)}" loading="lazy">` : ''}
+                    </div>
+                    <div>
+                        <span class="eyebrow-label" style="margin-bottom: 6px;">Founder’s Legacy</span>
+                        <h3 style="font-family: var(--font-display); font-size: 1.38rem; font-weight: 600; color: var(--ink);">${escapeHtml(f.name)}</h3>
+                        <div class="trustee-role" style="margin-bottom: 10px;">${escapeHtml(f.role)}</div>
+                        <p style="font-size: 0.95rem; color: var(--ink-soft); max-width: 680px;">${escapeHtml(f.bio)}</p>
+                    </div>
+                `;
+                attachSafeImageFallbacks(founderEl);
+            }
+
+            // Trustees Grid
+            const trusteesEl = document.getElementById('live-trustees-grid');
+            if (trusteesEl) {
+                trusteesEl.innerHTML = (siteData.trustees || []).map((t, idx) => `
+                    <div class="glass-card trustee-card reveal" style="transition-delay: ${(idx % 3) * 80}ms;" data-tilt>
+                        <div class="trustee-head">
+                            <div class="avatar-frame">
+                                <span>${escapeHtml(getInitials(t.name))}</span>
+                                ${t.photo ? `<img src="${escapeHtml(t.photo)}" alt="${escapeHtml(t.name)}" loading="lazy">` : ''}
+                            </div>
+                            <div>
+                                <div class="trustee-name">${escapeHtml(t.name)}</div>
+                                <div class="trustee-role">${escapeHtml(t.role)}</div>
+                            </div>
+                        </div>
+                        <p class="trustee-bio">${escapeHtml(t.bio)}</p>
+                    </div>
+                `).join('');
+                attachSafeImageFallbacks(trusteesEl);
+            }
+
+            renderGalleryGrid();
+            animateHeroCounter();
+            observeReveals();
+            initTiltAndMagnetic();
+        }
+
+        function attachSafeImageFallbacks(container) {
+            container.querySelectorAll('img').forEach(img => {
+                img.addEventListener('error', () => {
+                    img.style.display = 'none';
+                });
+            });
+        }
+
+        function renderGalleryGrid() {
+            const grid = document.getElementById('live-gallery-grid');
+            if (!grid) return;
+
+            const filtered = (siteData.gallery || []).map((item, index) => ({ ...item, _idx: index }))
+                .filter(item => activeGalleryFilter === 'all' || item.category === activeGalleryFilter);
+
+            grid.innerHTML = filtered.map((item, idx) => `
+                <article class="glass-card gallery-card reveal" style="transition-delay: ${(idx % 3) * 70}ms;" onclick="openLightbox(${item._idx})">
+                    <div class="gallery-media">
+                        <div class="gallery-placeholder">
+                            <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/>
+                            </svg>
+                            <span>${escapeHtml(item.category)}</span>
+                        </div>
+                        ${item.photo ? `<img src="${escapeHtml(item.photo)}" alt="${escapeHtml(item.title)}" loading="lazy">` : ''}
+                    </div>
+                    <div class="gallery-meta">
+                        <div class="gallery-cat">${escapeHtml(item.category)}</div>
+                        <h3 class="gallery-title">${escapeHtml(item.title)}</h3>
+                        <p class="gallery-desc">${escapeHtml(item.desc)}</p>
+                    </div>
+                </article>
+            `).join('');
+
+            attachSafeImageFallbacks(grid);
+            observeReveals();
+        }
+
+        // 5. ANIMATIONS: HERO COUNTER, STAT COUNT-UPS, REVEALS, TILT & MAGNETIC
+        function runCountUp(el, target, duration = 1200) {
+            if (!el) return;
+            const end = Number(target) || 0;
+            if (prefersReducedMotion) {
+                el.textContent = end;
+                return;
+            }
+            const startTime = performance.now();
+            function tick(now) {
+                const p = Math.min((now - startTime) / duration, 1);
+                const eased = 1 - Math.pow(1 - p, 3);
+                el.textContent = Math.round(end * eased);
+                if (p < 1) requestAnimationFrame(tick);
+            }
+            requestAnimationFrame(tick);
+        }
+
+        function animateHeroCounter() {
+            const el = document.getElementById('hero-counter-num');
+            runCountUp(el, siteData.heroCount, 1300);
+        }
+
+        window.replayHeroCounter = function () {
+            animateHeroCounter();
+        };
+
+        let revealObserver = null;
+        function observeReveals() {
+            const targets = document.querySelectorAll('.page-view.active .reveal, .page-view.active .reveal-left, .page-view.active .reveal-right, .page-view.active .reveal-scale');
+            if (prefersReducedMotion || !('IntersectionObserver' in window)) {
+                targets.forEach(t => {
+                    t.classList.add('is-visible');
+                    t.querySelectorAll('.count-up').forEach(c => { c.textContent = c.dataset.target; });
+                });
+                return;
+            }
+
+            if (revealObserver) revealObserver.disconnect();
+            revealObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                        entry.target.querySelectorAll('.count-up').forEach(c => {
+                            if (!c.dataset.counted) {
+                                c.dataset.counted = '1';
+                                runCountUp(c, c.dataset.target, 1100);
+                            }
+                        });
+                        revealObserver.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.12 });
+
+            targets.forEach(t => revealObserver.observe(t));
+        }
+
+        function initTiltAndMagnetic() {
+            if (prefersReducedMotion || window.matchMedia('(pointer: coarse)').matches) return;
+
+            document.querySelectorAll('[data-tilt]').forEach(card => {
+                if (card.dataset.tiltBound) return;
+                card.dataset.tiltBound = '1';
+                card.addEventListener('mousemove', (e) => {
+                    const rect = card.getBoundingClientRect();
+                    const x = (e.clientX - rect.left) / rect.width - 0.5;
+                    const y = (e.clientY - rect.top) / rect.height - 0.5;
+                    card.style.transform = `perspective(900px) rotateX(${(-y * 5).toFixed(2)}deg) rotateY(${(x * 5).toFixed(2)}deg) translateY(-3px)`;
+                });
+                card.addEventListener('mouseleave', () => {
+                    card.style.transform = '';
+                });
+            });
+
+            document.querySelectorAll('[data-magnetic]').forEach(btn => {
+                if (btn.dataset.magBound) return;
+                btn.dataset.magBound = '1';
+                btn.addEventListener('mousemove', (e) => {
+                    const rect = btn.getBoundingClientRect();
+                    const dx = (e.clientX - (rect.left + rect.width / 2)) * 0.14;
+                    const dy = (e.clientY - (rect.top + rect.height / 2)) * 0.14;
+                    btn.style.transform = `translate(${dx.toFixed(1)}px, ${dy.toFixed(1)}px)`;
+                });
+                btn.addEventListener('mouseleave', () => {
+                    btn.style.transform = '';
+                });
+            });
+        }
+
+        function initScrollEffects() {
+            const header = document.getElementById('site-header');
+            const bar = document.getElementById('scroll-progress-bar');
+            const onScroll = () => {
+                const top = window.scrollY || document.documentElement.scrollTop;
+                if (header) header.classList.toggle('scrolled', top > 18);
+                if (bar) {
+                    const max = document.documentElement.scrollHeight - window.innerHeight;
+                    const pct = max > 0 ? Math.min((top / max) * 100, 100) : 0;
+                    bar.style.width = pct + '%';
+                }
+            };
+            window.addEventListener('scroll', onScroll, { passive: true });
+            onScroll();
+        }
+
+        // 6. NAVIGATION & PRIVATE /ADMIN ROUTING
+        function setActiveNav(key) {
+            document.querySelectorAll('[data-nav]').forEach(el => {
+                el.classList.toggle('active', el.getAttribute('data-nav') === key);
+            });
+        }
+
+        function isAdminRouteRequested() {
+            const path = (window.location.pathname || '').toLowerCase();
+            const hash = (window.location.hash || '').toLowerCase();
+            const params = new URLSearchParams(window.location.search);
+            return (
+                path === '/admin' ||
+                path.endsWith('/admin') ||
+                path.endsWith('/admin/') ||
+                hash === '#/admin' ||
+                hash === '#admin' ||
+                params.get('page') === 'admin' ||
+                params.get('route') === 'admin'
+            );
+        }
+
+        function syncRouteFromUrl() {
+            if (isAdminRouteRequested()) {
+                window.navigateTo('admin', false);
+            } else {
+                document.body.classList.remove('admin-mode');
+                if (!window.location.hash || window.location.hash === '#/admin' || window.location.hash === '#admin') {
+                    try { history.replaceState(null, '', '#/main'); } catch (e) {}
+                }
+                const activeView = document.querySelector('.page-view.active');
+                if (!activeView || activeView.id === 'view-admin') {
+                    window.navigateTo('home', false);
+                }
+            }
+        }
+
+        window.navigateTo = function (viewName, updateHash = true) {
+            const target = document.getElementById('view-' + viewName);
+            if (!target) return;
+
+            if (viewName === 'admin') {
+                document.body.classList.add('admin-mode');
+                if (updateHash) {
+                    try { history.replaceState(null, '', '#/admin'); } catch (e) {}
+                }
+            } else {
+                document.body.classList.remove('admin-mode');
+                if (updateHash) {
+                    try { history.replaceState(null, '', '#/main'); } catch (e) {}
+                }
+            }
+
+            document.querySelectorAll('.page-view').forEach(v => v.classList.remove('active'));
+            target.classList.add('active');
+            setActiveNav(viewName);
+            window.scrollTo({ top: 0, behavior: prefersReducedMotion ? 'auto' : 'smooth' });
+            observeReveals();
+
+            if (viewName === 'home') animateHeroCounter();
+            if (viewName === 'admin' && adminUnlocked) populateAdminForms();
+        };
+
+        window.navigateToSection = function (sectionId, navKey) {
+            const homeView = document.getElementById('view-home');
+            const alreadyHome = homeView && homeView.classList.contains('active');
+            if (!alreadyHome) {
+                window.navigateTo('home');
+            }
+            setActiveNav(navKey);
+            setTimeout(() => {
+                const el = document.getElementById(sectionId);
+                if (el) el.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth', block: 'start' });
+            }, alreadyHome ? 10 : 120);
+        };
+
+        window.exitAdminToMain = function () {
+            document.body.classList.remove('admin-mode');
+            try { history.replaceState(null, '', '#/main'); } catch (e) { window.location.hash = '#/main'; }
+            window.navigateTo('home', false);
+        };
+
+        window.lockAdminPortal = function () {
+            adminUnlocked = false;
+            const gate = document.getElementById('admin-login-gate');
+            const dash = document.getElementById('admin-dashboard');
+            const input = document.getElementById('admin-passcode-input');
+            if (gate) gate.style.display = 'flex';
+            if (dash) dash.style.display = 'none';
+            if (input) input.value = '';
+            showToast('Admin portal locked');
+        };
+
+        window.toggleMobileMenu = function () {
+            const drawer = document.getElementById('mobile-drawer');
+            if (drawer) drawer.classList.toggle('open');
+        };
+
+        window.closeMobileMenu = function () {
+            const drawer = document.getElementById('mobile-drawer');
+            if (drawer) drawer.classList.remove('open');
+        };
+
+        // 7. GALLERY FILTER & LIGHTBOX
+        window.filterGallery = function (cat, btn) {
+            activeGalleryFilter = cat;
+            document.querySelectorAll('.filter-pill').forEach(b => b.classList.remove('active'));
+            if (btn) btn.classList.add('active');
+            renderGalleryGrid();
+        };
+
+        window.showLightboxFallback = function () {
+            const img = document.getElementById('lightbox-img');
+            const fb = document.getElementById('lightbox-fallback');
+            if (img) img.style.display = 'none';
+            if (fb) fb.style.display = 'block';
+        };
+
+        window.openLightbox = function (index) {
+            const item = siteData.gallery[index];
+            if (!item) return;
+
+            const modal = document.getElementById('lightbox-modal');
+            const img = document.getElementById('lightbox-img');
+            const fb = document.getElementById('lightbox-fallback');
+            const cat = document.getElementById('lightbox-cat');
+            const title = document.getElementById('lightbox-title');
+            const desc = document.getElementById('lightbox-desc');
+
+            if (cat) cat.textContent = item.category;
+            if (title) title.textContent = item.title;
+            if (desc) desc.textContent = item.desc;
+
+            if (item.photo) {
+                if (fb) fb.style.display = 'none';
+                img.style.display = 'block';
+                img.src = item.photo;
+                img.alt = item.title;
+            } else {
+                img.removeAttribute('src');
+                img.style.display = 'none';
+                if (fb) fb.style.display = 'block';
+            }
+
+            if (modal) modal.classList.add('open');
+        };
+
+        window.closeLightbox = function () {
+            const modal = document.getElementById('lightbox-modal');
+            if (modal) modal.classList.remove('open');
+        };
+
+        // 8. CONTACT FORM & CONFETTI
+        function launchConfetti() {
+            if (prefersReducedMotion) return;
+            const colors = ['#133328', '#C69B3C', '#DDB65C', '#1D4A3A'];
+            for (let i = 0; i < 36; i++) {
+                const p = document.createElement('div');
+                p.className = 'confetti-piece';
+                p.style.background = colors[i % colors.length];
+                p.style.left = (window.innerWidth * 0.5 + (Math.random() - 0.5) * 180) + 'px';
+                p.style.top = (window.innerHeight * 0.45) + 'px';
+                document.body.appendChild(p);
+                const angle = Math.random() * Math.PI * 2;
+                const dist = 80 + Math.random() * 170;
+                const dx = Math.cos(angle) * dist;
+                const dy = Math.sin(angle) * dist - 60;
+                p.animate([
+                    { transform: 'translate(0, 0) rotate(0deg)', opacity: 1 },
+                    { transform: `translate(${dx}px, ${dy + 140}px) rotate(${Math.random() * 480}deg)`, opacity: 0 }
+                ], { duration: 950 + Math.random() * 450, easing: 'cubic-bezier(0.16, 1, 0.3, 1)' })
+                    .onfinish = () => p.remove();
+            }
+        }
+
+        window.resetContactForm = function () {
+            const form = document.getElementById('contact-form');
+            const box = document.getElementById('contact-success');
+            if (form) {
+                form.reset();
+                form.style.display = 'block';
+            }
+            if (box) box.classList.remove('show');
+        };
+
+        function initContactForm() {
+            const form = document.getElementById('contact-form');
+            const err = document.getElementById('contact-error');
+            const success = document.getElementById('contact-success');
+            if (!form) return;
+
+            form.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const name = document.getElementById('contact-name').value.trim();
+                const email = document.getElementById('contact-email').value.trim();
+                const msg = document.getElementById('contact-message').value.trim();
+
+                if (!name || !email || !msg || !email.includes('@')) {
+                    if (err) {
+                        err.textContent = 'Please fill in your name, a valid email address, and your message.';
+                        err.className = 'form-alert error';
+                    }
+                    return;
+                }
+                if (err) err.className = 'form-alert';
+                form.style.display = 'none';
+                if (success) success.classList.add('show');
+                launchConfetti();
+            });
+        }
+
+        // 9. ADMIN CMS LOGIC (IMAGE COMPRESSOR + 6 TABS)
+        function compressImageFile(file, maxDim, callback) {
+            const reader = new FileReader();
+            reader.onload = (ev) => {
+                const img = new Image();
+                img.onload = () => {
+                    let { width, height } = img;
+                    if (width > maxDim || height > maxDim) {
+                        if (width >= height) {
+                            height = Math.round((height * maxDim) / width);
+                            width = maxDim;
+                        } else {
+                            width = Math.round((width * maxDim) / height);
+                            height = maxDim;
+                        }
+                    }
+                    const canvas = document.createElement('canvas');
+                    canvas.width = width;
+                    canvas.height = height;
+                    const ctx = canvas.getContext('2d');
+                    ctx.drawImage(img, 0, 0, width, height);
+                    callback(canvas.toDataURL('image/jpeg', 0.8));
+                };
+                img.src = ev.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        window.switchAdminTab = function (tabId, btn) {
+            document.querySelectorAll('.admin-tab-btn').forEach(b => b.classList.remove('active'));
+            document.querySelectorAll('.admin-panel').forEach(p => p.classList.remove('active'));
+            if (btn) btn.classList.add('active');
+            const panel = document.getElementById('admin-tab-' + tabId);
+            if (panel) panel.classList.add('active');
+        };
+
+        function populateAdminForms() {
+            const setVal = (id, val) => { const el = document.getElementById(id); if (el) el.value = val ?? ''; };
+
+            setVal('edit-brand-name', siteData.brandName);
+            setVal('edit-brand-sub', siteData.brandSub);
+            setVal('edit-hero-count', siteData.heroCount);
+            setVal('edit-hero-count-label', siteData.heroCountLabel);
+            setVal('edit-hero-reg-pill', siteData.heroRegPill);
+            setVal('edit-hero-line1', siteData.heroLine1);
+            setVal('edit-hero-line2', siteData.heroLine2);
+            setVal('edit-hero-sub', siteData.heroSub);
+            setVal('edit-quote-title', siteData.quoteTitle);
+            setVal('edit-quote-body', siteData.quoteBody);
+            setVal('edit-pdf-url', siteData.pdfUrl);
+            setVal('edit-marquee-items', (siteData.marqueeItems || []).join(', '));
+
+            setVal('edit-school-note', siteData.schoolNote);
+            setVal('edit-story-p1', siteData.storyP1);
+            setVal('edit-story-p2', siteData.storyP2);
+            setVal('edit-mission-text', siteData.missionText);
+            setVal('edit-vision-text', siteData.visionText);
+
+            setVal('edit-contact-address', siteData.contactAddress);
+            setVal('edit-contact-phone', siteData.contactPhone);
+            setVal('edit-contact-email', siteData.contactEmail);
+            setVal('edit-reg-no', siteData.regNo);
+            setVal('edit-admin-passcode', siteData.adminPasscode);
+
+            // Stats editor
+            const statsList = document.getElementById('admin-stats-list');
+            if (statsList) {
+                statsList.innerHTML = siteData.stats.map((s, i) => `
+                    <div class="admin-item-card">
+                        <div class="form-grid-2">
+                            <div class="form-group"><label>Number</label><input type="number" class="form-control" data-stat-field="value" data-idx="${i}" value="${escapeHtml(s.value)}"></div>
+                            <div class="form-group"><label>Suffix (e.g. +, %)</label><input type="text" class="form-control" data-stat-field="suffix" data-idx="${i}" value="${escapeHtml(s.suffix)}"></div>
+                        </div>
+                        <div class="form-grid-2">
+                            <div class="form-group" style="margin-bottom:0;"><label>Title</label><input type="text" class="form-control" data-stat-field="title" data-idx="${i}" value="${escapeHtml(s.title)}"></div>
+                            <div class="form-group" style="margin-bottom:0;"><label>Description</label><input type="text" class="form-control" data-stat-field="desc" data-idx="${i}" value="${escapeHtml(s.desc)}"></div>
+                        </div>
+                    </div>
+                `).join('');
+            }
+
+            // Programs editor
+            const progList = document.getElementById('admin-programs-list');
+            if (progList) {
+                progList.innerHTML = siteData.programs.map((p, i) => `
+                    <div class="admin-item-card">
+                        <div class="form-group"><label>Program Title</label><input type="text" class="form-control" data-prog-field="title" data-idx="${i}" value="${escapeHtml(p.title)}"></div>
+                        <div class="form-group" style="margin-bottom:0;"><label>Description</label><textarea class="form-control" data-prog-field="desc" data-idx="${i}">${escapeHtml(p.desc)}</textarea></div>
+                    </div>
+                `).join('');
+            }
+
+            // Founder editor
+            const founderBox = document.getElementById('admin-founder-editor');
+            if (founderBox) {
+                const f = siteData.founder;
+                founderBox.innerHTML = `
+                    <div class="admin-item-card">
+                        <div class="admin-photo-row">
+                            <img id="admin-founder-preview" class="admin-thumb" src="${escapeHtml(f.photo)}" alt="" onerror="this.style.opacity=0.2">
+                            <label class="btn btn-secondary btn-sm" style="margin:0;">Upload Photo<input type="file" accept="image/*" style="display:none;" onchange="handleFounderPhotoUpload(event)"></label>
+                            <button type="button" class="btn btn-danger btn-sm" onclick="clearFounderPhoto()">Clear Photo</button>
+                        </div>
+                        <div class="form-grid-2">
+                            <div class="form-group"><label>Name</label><input type="text" id="edit-founder-name" class="form-control" value="${escapeHtml(f.name)}"></div>
+                            <div class="form-group"><label>Role / Tenure</label><input type="text" id="edit-founder-role" class="form-control" value="${escapeHtml(f.role)}"></div>
+                        </div>
+                        <div class="form-group"><label>Photo URL / Local Path</label><input type="text" id="edit-founder-photo" class="form-control" value="${escapeHtml(f.photo)}"></div>
+                        <div class="form-group" style="margin-bottom:0;"><label>Bio</label><textarea id="edit-founder-bio" class="form-control">${escapeHtml(f.bio)}</textarea></div>
+                    </div>
+                `;
+            }
+
+            renderAdminTrusteesList();
+            renderAdminGalleryList();
+        }
+
+        function renderAdminTrusteesList() {
+            const box = document.getElementById('admin-trustees-list');
+            if (!box) return;
+            box.innerHTML = siteData.trustees.map((t, i) => `
+                <div class="admin-item-card">
+                    <div class="admin-photo-row" style="justify-content: space-between;">
+                        <div style="display:flex; align-items:center; gap:12px;">
+                            <img id="admin-trustee-preview-${i}" class="admin-thumb" src="${escapeHtml(t.photo)}" alt="" onerror="this.style.opacity=0.2">
+                            <label class="btn btn-secondary btn-sm" style="margin:0;">Upload Photo<input type="file" accept="image/*" style="display:none;" onchange="handleTrusteePhotoUpload(${i}, event)"></label>
+                        </div>
+                        <button type="button" class="btn btn-danger btn-sm" onclick="deleteTrustee(${i})">Remove</button>
+                    </div>
+                    <div class="form-grid-2">
+                        <div class="form-group"><label>Name</label><input type="text" class="form-control" data-trustee-field="name" data-idx="${i}" value="${escapeHtml(t.name)}"></div>
+                        <div class="form-group"><label>Role</label><input type="text" class="form-control" data-trustee-field="role" data-idx="${i}" value="${escapeHtml(t.role)}"></div>
+                    </div>
+                    <div class="form-group"><label>Photo URL / Local Path</label><input type="text" class="form-control" id="edit-trustee-photo-${i}" data-trustee-field="photo" data-idx="${i}" value="${escapeHtml(t.photo)}"></div>
+                    <div class="form-group" style="margin-bottom:0;"><label>Bio</label><textarea class="form-control" data-trustee-field="bio" data-idx="${i}">${escapeHtml(t.bio)}</textarea></div>
+                </div>
+            `).join('');
+        }
+
+        function renderAdminGalleryList() {
+            const box = document.getElementById('admin-gallery-list');
+            if (!box) return;
+            box.innerHTML = siteData.gallery.map((g, i) => `
+                <div class="admin-item-card">
+                    <div class="admin-photo-row" style="justify-content: space-between;">
+                        <div style="display:flex; align-items:center; gap:12px;">
+                            <img id="admin-gallery-preview-${i}" class="admin-thumb rect" src="${escapeHtml(g.photo)}" alt="" onerror="this.style.opacity=0.2">
+                            <label class="btn btn-secondary btn-sm" style="margin:0;">Upload Photo<input type="file" accept="image/*" style="display:none;" onchange="handleGalleryPhotoUpload(${i}, event)"></label>
+                        </div>
+                        <button type="button" class="btn btn-danger btn-sm" onclick="deleteGalleryItem(${i})">Delete</button>
+                    </div>
+                    <div class="form-grid-2">
+                        <div class="form-group"><label>Title</label><input type="text" class="form-control" data-gal-field="title" data-idx="${i}" value="${escapeHtml(g.title)}"></div>
+                        <div class="form-group">
+                            <label>Category</label>
+                            <select class="form-control" data-gal-field="category" data-idx="${i}">
+                                <option value="education" ${g.category === 'education' ? 'selected' : ''}>Education</option>
+                                <option value="healthcare" ${g.category === 'healthcare' ? 'selected' : ''}>Healthcare</option>
+                                <option value="community" ${g.category === 'community' ? 'selected' : ''}>Community</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group"><label>Photo URL / Local Path</label><input type="text" class="form-control" id="edit-gal-photo-${i}" data-gal-field="photo" data-idx="${i}" value="${escapeHtml(g.photo)}"></div>
+                    <div class="form-group" style="margin-bottom:0;"><label>Caption</label><input type="text" class="form-control" data-gal-field="desc" data-idx="${i}" value="${escapeHtml(g.desc)}"></div>
+                </div>
+            `).join('');
+        }
+
+        window.handleFounderPhotoUpload = function (ev) {
+            const file = ev.target.files && ev.target.files[0];
+            if (!file) return;
+            compressImageFile(file, 500, (dataUrl) => {
+                siteData.founder.photo = dataUrl;
+                const inp = document.getElementById('edit-founder-photo');
+                const img = document.getElementById('admin-founder-preview');
+                if (inp) inp.value = dataUrl;
+                if (img) { img.src = dataUrl; img.style.opacity = 1; }
+                showToast('Founder photo ready — click Save All Changes');
+            });
+        };
+
+        window.clearFounderPhoto = function () {
+            siteData.founder.photo = '';
+            const inp = document.getElementById('edit-founder-photo');
+            const img = document.getElementById('admin-founder-preview');
+            if (inp) inp.value = '';
+            if (img) img.style.opacity = 0.2;
+        };
+
+        window.handleTrusteePhotoUpload = function (idx, ev) {
+            const file = ev.target.files && ev.target.files[0];
+            if (!file) return;
+            compressImageFile(file, 500, (dataUrl) => {
+                siteData.trustees[idx].photo = dataUrl;
+                const inp = document.getElementById('edit-trustee-photo-' + idx);
+                const img = document.getElementById('admin-trustee-preview-' + idx);
+                if (inp) inp.value = dataUrl;
+                if (img) { img.src = dataUrl; img.style.opacity = 1; }
+                showToast('Trustee photo ready — click Save All Changes');
+            });
+        };
+
+        window.handleGalleryPhotoUpload = function (idx, ev) {
+            const file = ev.target.files && ev.target.files[0];
+            if (!file) return;
+            compressImageFile(file, 900, (dataUrl) => {
+                siteData.gallery[idx].photo = dataUrl;
+                const inp = document.getElementById('edit-gal-photo-' + idx);
+                const img = document.getElementById('admin-gallery-preview-' + idx);
+                if (inp) inp.value = dataUrl;
+                if (img) { img.src = dataUrl; img.style.opacity = 1; }
+                showToast('Gallery photo ready — click Save All Changes');
+            });
+        };
+
+        window.addNewTrustee = function () {
+            siteData.trustees.push({ name: 'New Trustee', role: 'Trustee', bio: 'Add trustee bio here.', photo: '' });
+            renderAdminTrusteesList();
+        };
+
+        window.deleteTrustee = function (idx) {
+            siteData.trustees.splice(idx, 1);
+            renderAdminTrusteesList();
+        };
+
+        window.addNewGalleryItem = function () {
+            siteData.gallery.unshift({ title: 'New Gallery Item', category: 'community', desc: 'Add description here.', photo: '' });
+            renderAdminGalleryList();
+        };
+
+        window.deleteGalleryItem = function (idx) {
+            siteData.gallery.splice(idx, 1);
+            renderAdminGalleryList();
+        };
+
+        window.saveAllAdminChanges = function () {
+            const getVal = (id) => { const el = document.getElementById(id); return el ? el.value.trim() : ''; };
+
+            siteData.brandName = getVal('edit-brand-name') || DEFAULT_DATA.brandName;
+            siteData.brandSub = getVal('edit-brand-sub');
+            siteData.heroCount = Number(getVal('edit-hero-count')) || 400;
+            siteData.heroCountLabel = getVal('edit-hero-count-label');
+            siteData.heroRegPill = getVal('edit-hero-reg-pill');
+            siteData.heroLine1 = getVal('edit-hero-line1');
+            siteData.heroLine2 = getVal('edit-hero-line2');
+            siteData.heroSub = getVal('edit-hero-sub');
+            siteData.quoteTitle = getVal('edit-quote-title');
+            siteData.quoteBody = getVal('edit-quote-body');
+            siteData.pdfUrl = getVal('edit-pdf-url') || DEFAULT_DATA.pdfUrl;
+            siteData.marqueeItems = getVal('edit-marquee-items').split(',').map(s => s.trim()).filter(Boolean);
+
+            siteData.schoolNote = getVal('edit-school-note');
+            siteData.storyP1 = getVal('edit-story-p1');
+            siteData.storyP2 = getVal('edit-story-p2');
+            siteData.missionText = getVal('edit-mission-text');
+            siteData.visionText = getVal('edit-vision-text');
+
+            siteData.contactAddress = getVal('edit-contact-address');
+            siteData.contactPhone = getVal('edit-contact-phone');
+            siteData.contactEmail = getVal('edit-contact-email');
+            siteData.regNo = getVal('edit-reg-no');
+            const newPass = getVal('edit-admin-passcode');
+            if (newPass) siteData.adminPasscode = newPass;
+
+            document.querySelectorAll('[data-stat-field]').forEach(el => {
+                const i = Number(el.dataset.idx);
+                const f = el.dataset.statField;
+                if (siteData.stats[i]) siteData.stats[i][f] = f === 'value' ? Number(el.value) || 0 : el.value.trim();
+            });
+
+            document.querySelectorAll('[data-prog-field]').forEach(el => {
+                const i = Number(el.dataset.idx);
+                const f = el.dataset.progField;
+                if (siteData.programs[i]) siteData.programs[i][f] = el.value.trim();
+            });
+
+            siteData.founder.name = getVal('edit-founder-name');
+            siteData.founder.role = getVal('edit-founder-role');
+            siteData.founder.photo = getVal('edit-founder-photo');
+            siteData.founder.bio = getVal('edit-founder-bio');
+
+            document.querySelectorAll('[data-trustee-field]').forEach(el => {
+                const i = Number(el.dataset.idx);
+                const f = el.dataset.trusteeField;
+                if (siteData.trustees[i]) siteData.trustees[i][f] = el.value.trim();
+            });
+
+            document.querySelectorAll('[data-gal-field]').forEach(el => {
+                const i = Number(el.dataset.idx);
+                const f = el.dataset.galField;
+                if (siteData.gallery[i]) siteData.gallery[i][f] = el.value.trim();
+            });
+
+            if (persistSiteData()) {
+                renderAllLiveContent();
+                showToast('All changes saved and published!');
+            }
+        };
+
+        window.exportSiteJson = function () {
+            const blob = new Blob([JSON.stringify(siteData, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'lamatrust-backup.json';
+            a.click();
+            URL.revokeObjectURL(url);
+            showToast('Backup exported');
+        };
+
+        window.importSiteJson = function (ev) {
+            const file = ev.target.files && ev.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                try {
+                    const parsed = JSON.parse(e.target.result);
+                    siteData = { ...structuredClone(DEFAULT_DATA), ...parsed };
+                    persistSiteData();
+                    renderAllLiveContent();
+                    populateAdminForms();
+                    showToast('Backup imported successfully');
+                } catch (err) {
+                    showToast('Invalid JSON backup file');
+                }
+            };
+            reader.readAsText(file);
+        };
+
+        // 10. CONFIRMATION MODAL
+        function openConfirmModal(title, message, onConfirm) {
+            const modal = document.getElementById('confirm-modal');
+            const t = document.getElementById('confirm-title');
+            const m = document.getElementById('confirm-message');
+            if (t) t.textContent = title;
+            if (m) m.textContent = message;
+            confirmCallback = onConfirm;
+            if (modal) modal.classList.add('open');
+        }
+
+        window.closeConfirmModal = function () {
+            const modal = document.getElementById('confirm-modal');
+            if (modal) modal.classList.remove('open');
+            confirmCallback = null;
+        };
+
+        window.confirmResetDefaults = function () {
+            openConfirmModal(
+                'Reset All Content?',
+                'This will restore all headlines, trustees, gallery items, and settings back to the original Lama Trust defaults.',
+                () => {
+                    siteData = structuredClone(DEFAULT_DATA);
+                    persistSiteData();
+                    renderAllLiveContent();
+                    populateAdminForms();
+                    showToast('Restored default content');
+                }
+            );
+        };
+
+        // 11. BOOTSTRAP ON DOM READY
+        document.addEventListener('DOMContentLoaded', () => {
+            const yearEl = document.getElementById('current-year');
+            if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+            const confirmOk = document.getElementById('confirm-ok-btn');
+            if (confirmOk) {
+                confirmOk.addEventListener('click', () => {
+                    if (typeof confirmCallback === 'function') confirmCallback();
+                    window.closeConfirmModal();
+                });
+            }
+
+            const adminLoginForm = document.getElementById('admin-login-form');
+            if (adminLoginForm) {
+                adminLoginForm.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    const input = document.getElementById('admin-passcode-input');
+                    const err = document.getElementById('admin-login-error');
+                    if (input && input.value.trim() === String(siteData.adminPasscode)) {
+                        adminUnlocked = true;
+                        if (err) err.className = 'form-alert';
+                        document.getElementById('admin-login-gate').style.display = 'none';
+                        document.getElementById('admin-dashboard').style.display = 'block';
+                        populateAdminForms();
+                        showToast('Welcome to Lama Trust Admin CMS');
+                    } else if (err) {
+                        err.textContent = 'Incorrect passcode. Please try again.';
+                        err.className = 'form-alert error';
+                    }
+                });
+            }
+
+            const lbModal = document.getElementById('lightbox-modal');
+            if (lbModal) lbModal.addEventListener('click', (e) => { if (e.target === lbModal) window.closeLightbox(); });
+
+            const lbImg = document.getElementById('lightbox-img');
+            if (lbImg) {
+                lbImg.addEventListener('error', () => {
+                    if (lbImg.getAttribute('src')) window.showLightboxFallback();
+                });
+            }
+
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') {
+                    window.closeLightbox();
+                    window.closeConfirmModal();
+                }
+                if (e.ctrlKey && e.shiftKey && (e.key === 'A' || e.key === 'a')) {
+                    e.preventDefault();
+                    window.navigateTo('admin');
+                }
+            });
+
+            window.addEventListener('hashchange', syncRouteFromUrl);
+
+            initContactForm();
+            renderAllLiveContent();
+            initScrollEffects();
+            syncRouteFromUrl();
+        });
+    </script>
+</body>
+</html>
